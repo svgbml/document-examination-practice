@@ -177,6 +177,8 @@ function renderResults() {
   const tr = (k, text) => el('tr', {}, el('th', { scope: 'row' }, t(k.startsWith('k_') ? k : 'n_' + k)), el('td', {}, text));
   $('results').replaceChildren(...(rows.length ? rows.map((k) => tr(k, t('ofTotal', { n: all[k][1], total: all[k][0] }))) : [el('tr', {}, el('td', {}, t('noResults')))]), ...bad.map((k) => tr(k, num(all[k][0]))));
   $('clear').hidden = !rows.length;
+  // The k_ rows are the parts of 'kind': sending both would count an answer twice.
+  showProgress($('results'), rows.filter((k) => !k.startsWith('k_')).map((k) => [...bothNames('n_' + k), all[k][1], all[k][0]]));
 }
 function renderTask() {
   // The form is built again after every answer: keep the keyboard where it was.

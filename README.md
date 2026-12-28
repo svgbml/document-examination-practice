@@ -42,7 +42,7 @@ Elk document bestaat uit lijnen met een inkt, een dikte en een diepte. Elke inkt
 
 ## Internet en updates
 
-Alles gebeurt op je eigen apparaat; ook je resultaten blijven daar. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
+Alles gebeurt op je eigen apparaat; ook je resultaten blijven daar. Met *Naar mijn voortgang* bij *Uitleg* open je de [voortgangspagina](https://svgbml.github.io/#voortgang) met je totalen achter het `#` in de link; die gaan niet naar een server. De feedbacklink opent een nieuwe melding op GitHub met alleen de tool, versie, browser en taal ingevuld. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
 
 ## Bronnen
 
