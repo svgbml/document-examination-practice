@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://raw.githubusercontent.com/svgbml/document-examination-practice/program/; form-action 'none'; base-uri 'none'">
+<title>Documentonderzoek Oefenen</title>
+<link rel="icon" href="data:,">
+<style>
+/* An official form: numbered boxes on tinted security paper, plum as on a passport, next to a dark examination cabinet. */
+:root { color-scheme:light dark;
+  --tint:light-dark(#f1e9f1,#221a24); --paper:light-dark(#fffdff,#2c2330); --rule:light-dark(#b08fb0,#75587a); --cabinet:#17161c; --cab-line:#47434f;
+  --ink:light-dark(#241527,#f1e8f2); --dim:light-dark(#654f68,#bfabc3); --act:light-dark(#84206e,#f0a3dc); --act-ink:light-dark(#fff,#33082a); --wash:light-dark(#f6dcf0,#4a2f49);
+  --good:light-dark(#0c6640,#7ddba8); --bad:light-dark(#b0201f,#ffa099);
+  --head:"Franklin Gothic Medium","ITC Franklin Gothic",Archivo,"Arial Narrow",Arial,sans-serif }
+:root[data-theme=light] { color-scheme:light }
+:root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; background:var(--tint); color:var(--ink); font:16px/1.45 "Segoe UI",system-ui,sans-serif }
+h1, h2, h3, nav button, .no { font-family:var(--head); font-weight:500 }
+h1, h2, h3, p { margin:0 }
+h1 { font-size:1.45rem }
+h2 { font-size:1.2rem; line-height:1.25 }
+h3 { font-size:1.1rem; margin:1.2rem 0 .3rem }
+a { color:var(--act) }
+button, select, input[type=text] { font:inherit; min-height:44px; padding:.3rem .8rem; border:1px solid var(--dim); border-radius:0; background:var(--paper); color:var(--ink) }
+button, select { cursor:pointer }
+button:hover:not(:disabled, [aria-pressed=true], [aria-current=true]) { background:var(--wash) }
+button:disabled { cursor:default; color:var(--dim) }
+button[aria-pressed=true] { background:var(--act); color:var(--act-ink); border-color:var(--act) }
+.act { background:var(--act); color:var(--act-ink); border-color:var(--act); font-weight:600 }
+.act:hover:not(:disabled, #x) { background:var(--ink); color:var(--paper) }
+.act:disabled { opacity:.5; color:var(--act-ink) }
+:focus-visible { outline:3px solid var(--act); outline-offset:2px }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+.dim { color:var(--dim) }
+.good { color:var(--good); font-weight:600 } .bad { color:var(--bad); font-weight:600 }
+.check { display:inline-flex; gap:.5rem; align-items:center; min-height:44px; cursor:pointer }
+.check input { width:20px; height:20px; accent-color:var(--act) }
+
+#update { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:.5rem 1rem; background:var(--wash) }
+#update p { flex:1 1 18rem }
+/* interwoven lines, as printed on cheques */
+header { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; align-items:center; padding:.55rem 1rem; border-bottom:2px solid var(--act);
+  background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' fill='none' stroke='%23b45aa0' stroke-opacity='.22'%3E%3Cpath d='M0 32C20 0 40 0 60 32S100 64 120 32M0 32C20 64 40 64 60 32S100 0 120 32M0 32C20 10 40 10 60 32S100 54 120 32M0 32C20 54 40 54 60 32S100 10 120 32M0 32C20 21 40 21 60 32S100 43 120 32M0 32C20 43 40 43 60 32S100 21 120 32'/%3E%3C/svg%3E") center }
+header .end { margin-left:auto; display:flex; gap:.4rem }
+nav { display:flex }
+nav button { font-size:1.05rem; margin-left:-1px }
+nav button[aria-current=true] { background:var(--act); color:var(--act-ink); border-color:var(--act) }
+
+main { flex:1; display:grid; min-height:0 }
+#bench { --paper:#24222b; --ink:#eeeaf2; --dim:#b3adbd; --act:#f0a3dc; --act-ink:#33082a; --wash:#4a2f49; color-scheme:dark; background:var(--cabinet); color:var(--ink); display:flex; flex-direction:column; min-width:0; min-height:0 }
+#views { display:flex; flex-wrap:wrap; gap:1px; background:var(--cab-line); border-bottom:1px solid var(--cab-line) }
+.lamp { flex:1 1 auto; display:flex; gap:.5rem; align-items:center; justify-content:center; border:0; padding:.3rem .7rem }
+.lamp:focus-visible { outline-offset:-4px }
+.lamp[aria-pressed=true]:focus-visible { outline-color:var(--act-ink) }
+.lamp i { width:14px; height:14px; border-radius:50%; border:1px solid #0008; flex:none }
+.l_white { background:#fff } .l_infrared { background:#7d1010 } .l_luminescence { background:radial-gradient(#fff 25%,#167a55 30%) } .l_uv { background:#7a3cff } .l_side { background:linear-gradient(90deg,#ffe9a8 45%,#4b412a 50%) } .l_through { background:radial-gradient(#ffdf90,#a8721c) } .l_esda { background:repeating-linear-gradient(45deg,#ddd 0 3px,#333 3px 5px) }
+#glass { flex:1; min-height:0; display:grid; place-items:center; padding:.8rem }
+#field { display:block; aspect-ratio:10/7; background:#000; touch-action:pan-y }
+#field.large { cursor:grab }
+#controls { padding:.5rem .9rem .7rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center; border-top:1px solid var(--cab-line) }
+#controls > .row { flex:1 1 100% }
+#controls input { flex:1 1 9rem; min-width:7rem; min-height:44px; accent-color:var(--act) }
+#nm { appearance:none; background:linear-gradient(90deg,#ff7a00,#ff1e00 12%,#b00000 28%,#4a0808 45%,#2a2222) center/100% 12px no-repeat }
+#nm::-webkit-slider-thumb { appearance:none; width:16px; height:34px; background:var(--ink); border:2px solid #000 }
+#nm::-moz-range-thumb { width:14px; height:30px; border-radius:0; background:var(--ink); border:2px solid #000 }
+output { min-width:4rem; font-weight:600; font-variant-numeric:tabular-nums }
+#about_view { flex:1 1 16rem; color:var(--dim) }
+.zoom { display:flex; gap:.4rem }
+
+#sheet { display:flex; flex-direction:column; min-width:0; overflow-y:auto; padding:1rem; gap:1rem }
+#task { display:grid; gap:1rem }
+.box { background:var(--paper); border:1px solid var(--rule); display:grid; grid-template-columns:2.4rem minmax(0,1fr) }
+.box > div { padding:.7rem .8rem .8rem; display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem }
+.no { background:var(--wash); border-right:1px solid var(--rule); color:var(--act); font-size:1.4rem; text-align:center; padding-top:.5rem }
+.setup { grid-template-columns:minmax(0,1fr); padding:.7rem .8rem; gap:.6rem }
+fieldset { border:0; margin:0; padding:0; display:flex; min-width:0 }
+legend { color:var(--dim); padding:0 0 .2rem }
+fieldset label { flex:1; position:relative; text-align:center; cursor:pointer }
+fieldset input { position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
+fieldset span { display:grid; place-content:center; min-height:44px; padding:0 .4rem; border:1px solid var(--dim); margin-left:-1px }
+fieldset input:checked + span { background:var(--act); color:var(--act-ink); border-color:var(--act) }
+fieldset input:focus-visible + span { outline:3px solid var(--act); outline-offset:2px; position:relative; z-index:1 }
+#codeForm, .typed { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+#codeForm input, .typed input { flex:1 1 8rem; min-width:0; letter-spacing:.06em }
+.answers { display:grid; gap:.4rem }
+.answers button { text-align:left }
+.toggles { display:grid; grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr)); gap:.4rem }
+.right:is(button,.note), .answers .right { border:2px solid var(--good) } button.right { color:var(--good); background:var(--paper); font-weight:600 }
+.wrong:is(button,.note), .answers .wrong { border:2px solid var(--bad) } button.wrong { color:var(--bad); background:var(--paper); text-decoration:line-through }
+.notes { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+.note { border:1px solid var(--dim); display:grid }
+.note canvas { width:100%; background:#fffce8 }
+.note .row { gap:0; flex-wrap:nowrap; align-items:stretch }
+.note button { flex:1; border-width:1px 0 0; padding:.3rem .2rem }
+.note button + button { border-left-width:1px }
+#status { color:var(--bad) }
+#status:empty { display:none }
+
+dialog { width:min(44rem,calc(100vw - 1.5rem)); max-height:88dvh; border:2px solid var(--act); background:var(--paper); color:var(--ink); padding:1.2rem 1.4rem }
+dialog::backdrop { background:rgb(20 10 22/.6) }
+dialog ul { margin:0; padding-left:1.2rem; display:grid; gap:.3rem }
+dialog form { margin-top:1.2rem }
+#results th { text-align:left; font-weight:400; padding:.15rem 1.2rem .15rem 0 }
+#results td { font-variant-numeric:tabular-nums }
+
+@media (min-width:900px) {
+  body { height:100dvh }
+  main { grid-template-columns:27rem minmax(0,1fr) }
+  #sheet { grid-area:1/1 } #bench { grid-area:1/2 }
+  #glass { container-type:size }
+  #field { width:min(100cqw,142.85cqh) }
+}
+@media (max-width:899px) {
+  header .end { margin-left:0 }
+  nav { width:100% }
+  nav button { flex:1; padding:.3rem .4rem }
+  #glass { padding:.5rem 0 }
+  #field { width:100% }
+  #sheet { padding:.7rem }
+}
+</style>
+</head>
+<body>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<header>
+  <h1 data-t="app"></h1>
+  <nav id="modes">
+    <button type="button" data-mode="I" data-t="modeI"></button>
+    <button type="button" data-mode="P" data-t="modeP"></button>
+    <button type="button" data-mode="W" data-t="modeW"></button>
+  </nav>
+  <div class="end">
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+  </div>
+</header>
+<main>
+  <section id="bench">
+    <div id="views" role="group"></div>
+    <div id="glass"><canvas id="field" tabindex="0" role="img"></canvas></div>
+    <div id="controls">
+      <div id="nmRow" class="row"><label for="nm" data-t="nm"></label><input type="range" id="nm" min="600" max="1000" step="5"><output id="nmValue"></output></div>
+      <div id="sideRow" class="row"><label for="side" data-t="side"></label><input type="range" id="side" min="0" max="355" step="5"><output id="sideValue"></output></div>
+      <p id="about_view"></p>
+      <div class="zoom"><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><button type="button" id="zoomAll" data-t="whole"></button></div>
+    </div>
+  </section>
+  <section id="sheet">
+    <div class="box setup">
+      <fieldset id="levels"><legend data-t="level"></legend>
+        <label><input type="radio" name="level" value="1"><span data-t="level_1"></span></label>
+        <label><input type="radio" name="level" value="2"><span data-t="level_2"></span></label>
+        <label><input type="radio" name="level" value="3"><span data-t="level_3"></span></label>
+      </fieldset>
+      <form id="codeForm"><label for="code" data-t="code"></label><input type="text" id="code" autocomplete="off" spellcheck="false" maxlength="9"><button data-t="openCode"></button></form>
+    </div>
+    <div id="task"></div>
+    <p id="status" role="status"></p>
+    <button type="button" id="next" class="act" data-t="next"></button>
+  </section>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="controlsTitle"></h3><ul id="how"></ul>
+  <h3 data-t="resultsTitle"></h3>
+  <table id="results"></table>
+  <button type="button" id="clear" data-t="clear"></button>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourcesTitle"></h3><ul id="sources"></ul>
+  <h3><label for="theme" data-t="theme"></label></h3><select id="theme"></select>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script>
+'use strict';
+// Everything that differs per tool and is needed in more than one place.
+const TOOL = {
+  id: 'document-examination-practice',          // name of the repository; also the prefix for everything stored in the browser
+  version: '1.1.0',      // the release gets the same number, with a v in front
+  file: 'Document-Examination-Practice.html',      // the finished program in dist/
+  connect: [],  // addresses the tool gets data from; if empty, the browser blocks all internet once a file is open
+};
+if (typeof module !== 'undefined') module.exports = TOOL;
+</script>
+<script>
+'use strict';
+// Texts of the shared parts. The texts of the tool itself are in text.js; a text there with the same name wins.
+globalThis.KIT_TEXT = {
+  nl: {
+    other: 'English', help: 'Uitleg', close: 'Sluiten', clear: 'Leegmaken', release: 'Laat los om te openen', limitsTitle: 'Waar je op moet letten',
+    theme: 'Weergave', theme_system: 'Zoals het apparaat', theme_light: 'Licht', theme_dark: 'Donker',
+    networkTitle: 'Internet', networkSealed: 'Je bestanden blijven op je eigen computer. Zodra je een bestand opent, blokkeert de browser elke verbinding, tot je op Leegmaken klikt.',
+    networkOther: 'Het programma haalt gegevens op bij: {hosts}.', networkUpdates: 'Het gedownloade programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is.', versionNow: 'Dit is versie {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Feedback geven op GitHub', feedbackText: 'Opent een bericht op GitHub met alleen de naam en versie van dit programma, je browser en de taal al ingevuld. Je leest het na en verstuurt het zelf. Daarvoor heb je een GitHub-account nodig, en iedereen kan het bericht lezen.',
+    feedbackWhat: '**Wat gaat er mis, of wat mis je?**', feedbackBefore: '**Wat deed je vlak daarvoor?**', feedbackPublic: '_Iedereen kan dit lezen. Zet er geen zaakgegevens, namen of eigen bestanden in._',
+    feedbackLang: 'Nederlands', feedbackFile: 'geopend als bestand', feedbackWeb: 'geopend op een website',
+    progressOpen: 'Naar mijn voortgang', progressText: 'zet deze totalen op één pagina met die van de andere oefentools. Ze blijven in je browser.',
+    updateNew: 'Versie {v} staat klaar; je gebruikt {now}. Klik op Bijwerken en kies dit programmabestand om het te vervangen.',
+    updateInstall: 'Bijwerken', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Zoek nu', updateAuto: 'Elke dag automatisch naar updates zoeken', updatePage: 'Alle versies op GitHub',
+    updateBusy: 'Bezig met zoeken.', updateNone: 'Je hebt de nieuwste versie.', updateFail: 'Zoeken lukte niet. Controleer je internetverbinding of probeer het later opnieuw.',
+    updateSealed: 'Er is een bestand open, dus internet is geblokkeerd. Klik eerst op Leegmaken.',
+    updateSaved: 'Versie {v} staat bij je downloads. Open dat bestand; het oude kun je weggooien.', updateWriteFail: 'Vervangen lukte niet. Download versie {v} via Uitleg, Alle versies op GitHub.',
+    updateDone: 'Bijgewerkt naar versie {v}.', updateElsewhere: 'Versie {v} is opgeslagen, maar dit is nog het oude bestand. Open het nieuwe.',
+  },
+  en: {
+    other: 'Nederlands', help: 'Help', close: 'Close', clear: 'Clear', release: 'Release to open', limitsTitle: 'Keep in mind',
+    theme: 'Appearance', theme_system: 'Same as device', theme_light: 'Light', theme_dark: 'Dark',
+    networkTitle: 'Internet', networkSealed: 'Your files stay on your own computer. As soon as you open a file, the browser blocks every connection, until you click Clear.',
+    networkOther: 'The program gets data from: {hosts}.', networkUpdates: 'The downloaded program asks GitHub at most once a day whether there is a new version.', versionNow: 'This is version {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Give feedback on GitHub', feedbackText: 'Opens a message on GitHub with only the name and version of this program, your browser and the language filled in. You read it and send it yourself. You need a GitHub account for that, and everyone can read the message.',
+    feedbackWhat: '**What goes wrong, or what is missing?**', feedbackBefore: '**What did you do just before that?**', feedbackPublic: '_Everyone can read this. Do not include case data, names or your own files._',
+    feedbackLang: 'English', feedbackFile: 'opened as a file', feedbackWeb: 'opened on a website',
+    progressOpen: 'To my progress', progressText: 'puts these totals on one page with those of the other practice tools. They stay in your browser.',
+    updateNew: 'Version {v} is ready; you are using {now}. Click Update and choose this program file to replace it.',
+    updateInstall: 'Update', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Check now', updateAuto: 'Check for updates automatically every day', updatePage: 'All versions on GitHub',
+    updateBusy: 'Checking.', updateNone: 'You have the latest version.', updateFail: 'Checking failed. Check your internet connection or try again later.',
+    updateSealed: 'A file is open, so internet is blocked. Click Clear first.',
+    updateSaved: 'Version {v} is in your downloads. Open that file; you can delete the old one.', updateWriteFail: 'Replacing failed. Download version {v} through Help, All versions on GitHub.',
+    updateDone: 'Updated to version {v}.', updateElsewhere: 'Version {v} is saved, but this is still the old file. Open the new one.',
+  },
+};
+</script>
+<script>
+'use strict';
+// Shared by all tools made from the starter kit: files, tables, language, theme, storage and updates.
+// Keep changes for one tool in app.js, so that this file stays the same everywhere.
+
+// ---------- without a screen (also used by test.js) ----------
+const Kit = {
+  // Reads comma, semicolon or tab separated text, with quotes, into rows of cells.
+  parseCsv(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/, 1)[0].replace(/"[^"]*"/g, '');
+    const sep = [';', '\t', ','].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    const endRow = () => { row.push(cell); if (row.length > 1 || row[0].trim()) rows.push(row); row = []; cell = ''; };
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else if (c === '"' && cell === '') quoted = true;
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; endRow(); }
+      else cell += c;
+    }
+    if (cell || row.length) endRow();
+    return rows;
+  },
+  // Dutch Excel expects a semicolon and a decimal comma. Text that Excel would run as a formula gets an apostrophe.
+  toCsv(rows, lang) {
+    const nl = lang === 'nl', sep = nl ? ';' : ',';
+    const cell = (v) => {
+      if (typeof v === 'number') return nl ? String(v).replace('.', ',') : String(v);
+      let s = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(s) && Kit.number(s) === null) s = `'${s}`;
+      return /[";,\t\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    return '\uFEFF' + rows.map((r) => r.map(cell).join(sep)).join('\r\n') + '\r\n';
+  },
+  // '1.234,5', '1,234.5', '12,4' and '1e-3' become numbers; anything else becomes null.
+  // One separator is read as the decimal sign, so '1.234' is 1.234.
+  number(s) {
+    s = String(s).trim().replace(/[\s\u00a0\u202f]/g, '');
+    if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replaceAll('.', '').replace(',', '.');
+    else if (/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s) || /^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) s = s.replaceAll(',', '');
+    else s = s.replace(',', '.');
+    return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : null;
+  },
+  isNewer(a, b) { // is version a newer than version b?
+    const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+    const i = x.findIndex((n, k) => n !== y[k]);
+    return i >= 0 && x[i] > y[i];
+  },
+};
+globalThis.Kit = Kit;
+
+if (typeof document !== 'undefined') {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // ---------- storage ----------
+  // All tools on svgbml.github.io share one storage, so every key starts with the name of the tool.
+  const recall = (key, fallback = null) => { try { return JSON.parse(localStorage.getItem(`${TOOL.id}:${key}`)) ?? fallback; } catch { return fallback; } };
+  const remember = (key, value) => { try { localStorage.setItem(`${TOOL.id}:${key}`, JSON.stringify(value)); return true; } catch { return false; } };
+
+  // ---------- language and theme ----------
+  let lang = recall('lang') || (navigator.language.startsWith('nl') ? 'nl' : 'en');
+  const all = (key) => TEXT[lang][key] ?? KIT_TEXT[lang][key];
+  const t = (key, vars = {}) => all(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const num = (n, digits = 2) => (n === null ? '' : n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: digits }));
+  const themes = ['system', 'light', 'dark'];
+  let theme = recall('theme', 'system');
+  function setTheme() {
+    if (theme === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+    $('theme').value = theme;
+  }
+  function renderText() {
+    document.documentElement.lang = lang;
+    document.title = t('app');
+    document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+    $('lang').textContent = t('other');
+    $('lang').lang = lang === 'nl' ? 'en' : 'nl';
+    $('limits').replaceChildren(...all('limits').map((x) => el('li', {}, x)));
+    $('network').textContent = [TOOL.connect.length ? t('networkOther', { hosts: TOOL.connect.map((u) => new URL(u).host).join(', ') }) : t('networkSealed'), t('networkUpdates'), t('versionNow', { v: TOOL.version })].join(' ');
+    $('theme').replaceChildren(...themes.map((x) => el('option', { value: x }, t('theme_' + x))));
+    setTheme();
+    renderFeedback();
+    renderUpdate();
+    render(); // in app.js
+  }
+
+  // ---------- files ----------
+  function download(name, content, type = 'text/csv') {
+    const a = el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  // UTF-8, or the older Windows encoding that Excel and many instruments still write.
+  async function readText(file) {
+    const bytes = await file.arrayBuffer();
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+  }
+  // Calls open(files) for the file button and for files dropped anywhere in the window.
+  function onFiles(open) {
+    let depth = 0;
+    const hint = (on) => { $('hint').hidden = !on; };
+    const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
+    $('files').onchange = async (e) => { const list = [...e.target.files]; e.target.value = ''; if (list.length) { seal(); await open(list); } };
+    addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth++; hint(true); });
+    addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; hint(false); } });
+    addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    addEventListener('drop', async (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; hint(false); const list = [...e.dataTransfer.files]; if (list.length) { seal(); await open(list); } });
+  }
+
+  // ---------- feedback ----------
+  // Fills in a new issue on GitHub. The person sees it there and sends it. Nothing from the person's files, answers or
+  // screen may go in here: only the name and version of the tool, the browser and the language.
+  function browserName(ua = navigator.userAgent) {
+    const [, name, v] = [['Edge', /Edg\w*\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]]
+      .map(([n, re]) => [re.test(ua), n, ua.match(re)?.[1]]).find(([ok]) => ok) ?? [];
+    const on = [['Android', /Android/], ['iPhone/iPad', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Macintosh/], ['Linux', /Linux|CrOS/]].find(([, re]) => re.test(ua))?.[0];
+    return [name ? `${name} ${v}` : '?', on].filter(Boolean).join(', ');
+  }
+  function feedbackUrl() {
+    const facts = [`${TOOL.id} ${TOOL.version}`, browserName(), t('feedbackLang'), t(location.protocol === 'file:' ? 'feedbackFile' : 'feedbackWeb')];
+    const body = `${t('feedbackWhat')}\n\n\n\n${t('feedbackBefore')}\n\n\n\n${t('feedbackPublic')}\n\n---\n${facts.join('\n')}\n`;
+    return `https://github.com/svgbml/${TOOL.id}/issues/new?body=${encodeURIComponent(body)}`;
+  }
+  const feedbackBox = el('div', { id: 'feedback' }); // the kit makes this itself, so index.html needs nothing for it
+  function renderFeedback() {
+    feedbackBox.replaceChildren(el('h3', {}, t('feedbackTitle')), el('p', {}, t('feedbackText')),
+      el('p', {}, el('a', { href: feedbackUrl(), target: '_blank', rel: 'noreferrer' }, t('feedbackOpen'))));
+    if (!feedbackBox.isConnected) $('updates').before(feedbackBox);
+  }
+
+  // ---------- progress of practice tools ----------
+  // Puts a link after an element that opens the page with the results of all practice tools.
+  // parts: [[name nl, name en, right, total], ...] in whole numbers, counted since the results were last cleared.
+  // points: the numbers are points instead of questions. Call it each time the results are drawn; without results it hides.
+  // Leave out a total whose parts are in the list too, or answers count twice. The part after # is not sent to a server.
+  const bothNames = (key) => [TEXT.nl[key], TEXT.en[key]];
+  const progressBox = el('p', { id: 'progressLink' });
+  function showProgress(after, parts, points = false) {
+    const p = parts.filter((x) => x[3] > 0);
+    const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ v: 1, t: TOOL.id, k: points ? 'p' : 'n', p }))));
+    const href = `https://svgbml.github.io/#voortgang=${code.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+    progressBox.replaceChildren(el('a', { href, target: '_blank', rel: 'noreferrer' }, t('progressOpen')), ` ${t('progressText')}`);
+    progressBox.hidden = !p.length;
+    if (!progressBox.isConnected) after.after(progressBox);
+  }
+
+  // ---------- updates ----------
+  // The release workflow puts the newest program and latest.json on the branch "program".
+  // Only for the downloaded file: a page on the web is always the newest version.
+  const canUpdate = location.protocol === 'file:';
+  const source = `https://raw.githubusercontent.com/svgbml/${TOOL.id}/program/`;
+  const releases = `https://github.com/svgbml/${TOOL.id}/releases/latest`;
+  let updateState = null, newest = null, later = false, sealed = false; // newest: { version, bytes }, downloaded and checked
+  const get = async (name) => {
+    const r = await fetch(source + name, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(r.status);
+    return r;
+  };
+  function renderUpdate() {
+    const vars = { v: newest?.version, now: TOOL.version };
+    $('update').hidden = !newest || later;
+    $('updateText').textContent = newest ? t(updateState === 'updateSaved' || updateState === 'updateWriteFail' ? updateState : 'updateNew', vars) : '';
+    $('updates').hidden = !canUpdate;
+    $('updateAuto').checked = recall('auto', true);
+    $('updateCheck').disabled = sealed || updateState === 'updateBusy';
+    $('updatePage').href = releases;
+    $('updateState').textContent = sealed && !newest ? t('updateSealed') : updateState ? t(updateState, vars) : '';
+  }
+  async function checkUpdate() {
+    updateState = 'updateBusy';
+    renderUpdate();
+    try {
+      const { version, sha256 } = await (await get('latest.json')).json();
+      if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('version');
+      remember('newest', version);
+      if (Kit.isNewer(version, TOOL.version)) {
+        const bytes = await (await get(`v${version}.html`)).arrayBuffer();
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (hash !== sha256) throw new Error('incomplete download');
+        newest = { version, bytes };
+        later = false;
+        updateState = 'updateNew';
+      } else updateState = 'updateNone';
+    } catch { updateState = 'updateFail'; } // offline, no release yet, or an incomplete download
+    remember('checked', Date.now());
+    renderUpdate();
+  }
+  // Chrome and Edge can replace the program itself; other browsers save the new file as a download.
+  async function installUpdate() {
+    const { version, bytes } = newest;
+    if (!globalThis.showSaveFilePicker) {
+      download(TOOL.file, bytes, 'text/html');
+      updateState = 'updateSaved';
+      return renderUpdate();
+    }
+    try {
+      const own = decodeURIComponent(location.pathname.split('/').pop()) || TOOL.file;
+      const handle = await showSaveFilePicker({ id: 'program', startIn: 'downloads', suggestedName: own, types: [{ accept: { 'text/html': ['.html'] } }] });
+      const out = await handle.createWritable();
+      await out.write(bytes);
+      await out.close();
+      remember('installed', version);
+      location.reload(); // the same file, now with the new version in it
+    } catch (e) {
+      if (e.name === 'AbortError') return; // the person closed the window
+      updateState = 'updateWriteFail';
+      renderUpdate();
+    }
+  }
+  // After this the browser refuses every connection until the page is loaded again.
+  // onFiles calls it; call it yourself when private data comes in another way, such as typing or pasting.
+  function seal() {
+    if (sealed || TOOL.connect.length) return;
+    sealed = true;
+    document.head.append(el('meta', { httpEquiv: 'Content-Security-Policy', content: "connect-src 'none'" }));
+    renderUpdate();
+  }
+
+  // ---------- start ----------
+  // app.js calls this once, after it has defined render().
+  function start() {
+    $('lang').onclick = () => { lang = lang === 'nl' ? 'en' : 'nl'; remember('lang', lang); renderText(); };
+    $('theme').onchange = () => { theme = $('theme').value; remember('theme', theme); setTheme(); };
+    $('help').onclick = () => $('about').showModal();
+    $('clear').onclick = () => location.reload(); // empties everything and allows the update check again
+    $('updateCheck').onclick = checkUpdate;
+    $('updateInstall').onclick = installUpdate;
+    $('updateLater').onclick = () => { later = true; renderUpdate(); };
+    $('updateAuto').onchange = () => remember('auto', $('updateAuto').checked);
+    renderText();
+    const installed = recall('installed'); // set just before the restart after an update
+    if (installed) {
+      remember('installed', null);
+      $('status').textContent = installed === TOOL.version ? t('updateDone', { v: installed }) : t('updateElsewhere', { v: installed });
+      if (installed !== TOOL.version) return;
+    }
+    const known = recall('newest') || TOOL.version;
+    if (canUpdate && recall('auto', true) && (Date.now() - recall('checked', 0) > 864e5 || Kit.isNewer(known, TOOL.version))) checkUpdate();
+  }
+  Object.assign(globalThis, { $, el, recall, remember, t, num, download, readText, onFiles, seal, start, showProgress, bothNames });
+  Object.defineProperty(globalThis, 'lang', { get: () => lang });
+}
+</script>
+<script>
+'use strict';
+// Handwriting as lines: letters are drawn from our own points, and every invented writer has a slant, a size and letter shapes that vary a little.
+const Hand = (() => {
+  // x to the right, y up; the baseline is 0, small letters are 10 high and capitals 19. A point that is given twice makes a corner.
+  const G = {
+    0: [11, '6,19 1,14 1,5 6,0 11,5 11,14 6,19'], 1: [7, '1,14 5,19 5,19 5,0'], 2: [11, '1,15 5,19 10,16 9,10 1,0 1,0 11,0'], 3: [10, '1,17 6,19 9,15 4,10 4,10 9,6 6,0 0,2'],
+    4: [11, '8,0 8,19 8,19 0,6 0,6 11,6'], 5: [11, '10,19 2,19 2,19 1,11 1,11 7,12 10,6 6,0 0,2'], 6: [10, '9,18 3,13 1,5 5,0 9,4 7,9 1,6'], 7: [10, '0,19 10,19 10,19 4,0', '3,10 9,10'],
+    8: [10, '8,16 5,19 2,15 5,10 9,5 5,0 1,4 5,10 9,15 7,19'], 9: [10, '9,14 5,10 1,14 5,19 9,15 9,14 8,5 4,0'],
+    ',': [4, '2,1 1,-4'], '.': [4, '2,0 2,1'], '-': [9, '1,8 8,8'], ':': [4, '2,2 2,3', '2,9 2,10'], '/': [8, '0,-2 8,20'], '€': [12, '11,17 6,19 2,13 2,6 6,0 11,2', '0,12 8,12', '0,8 7,8'],
+    a: [10, '9,8 5,10 1,5 4,0 9,7 9,10 9,3 11,0'], b: [10, '1,19 1,0 1,0 1,6 6,10 9,5 5,0 1,2'], c: [8, '8,8 5,10 1,5 4,0 8,2'], d: [10, '9,7 5,10 1,5 4,0 9,5 9,19 9,19 9,3 11,0'], e: [9, '1,5 8,6 5,10 1,5 4,0 9,2'],
+    f: [8, '8,17 5,19 3,14 3,-6', '0,9 7,9'], g: [10, '9,8 5,10 1,5 4,1 9,7 9,10 9,-4 5,-8 0,-5'], h: [10, '1,19 1,0 1,0 2,7 6,10 8,6 8,0'], i: [4, '1,10 1,2 3,0', '1.5,14 1.5,15'], j: [5, '3,10 3,-5 0,-8', '3,14 3,15'],
+    k: [9, '1,19 1,0', '8,10 1,4 1,4 9,0'], l: [4, '1,19 1,2 3,0'], m: [15, '1,10 1,0 1,0 2,7 5,10 7,6 7,0 7,0 8,7 11,10 13,6 13,0'], n: [10, '1,10 1,0 1,0 2,7 6,10 8,6 8,0'], o: [10, '5,10 1,5 5,0 9,5 5,10'],
+    p: [10, '1,10 1,-8 1,-8 1,6 6,10 9,5 5,0 1,2'], r: [7, '1,10 1,0 1,0 2,7 7,10'], s: [8, '7,9 3,10 2,7 6,4 5,0 0,1'], t: [7, '3,16 3,2 6,0', '0,11 7,11'], u: [10, '1,10 1,3 4,0 8,5 8,10 8,10 8,2 10,0'], v: [9, '0,10 4,0 4,0 8,10'],
+    w: [13, '0,10 3,0 3,0 6,9 6,9 9,0 9,0 12,10'], x: [9, '0,10 8,0', '8,10 0,0'], y: [9, '0,10 4,1', '8,10 3,-8'], z: [9, '1,10 8,10 8,10 0,0 0,0 9,0'],
+    C: [12, '11,16 7,19 1,13 1,5 6,0 11,3'], A: [13, '0,0 7,19 7,19 12,0', '3,7 11,7'], B: [12, '1,19 1,0', '1,19 9,16 1,10 1,10 11,6 1,0'], D: [13, '1,19 1,0', '0,19 9,17 12,9 8,1 0,0'], F: [11, '1,19 1,0', '0,19 11,19', '1,10 9,10'], H: [13, '1,19 1,0', '11,19 11,0', '1,10 11,10'],
+    J: [10, '3,19 9,19 9,19 8,3 4,0 0,4'], K: [12, '1,19 1,0', '11,19 1,8 1,8 12,0'], L: [10, '1,19 1,0 1,0 10,0'], M: [16, '1,0 2,19 2,19 8,5 8,5 14,19 14,19 15,0'], P: [11, '1,19 1,0', '1,19 10,17 8,10 1,9'], R: [12, '1,19 1,0', '1,19 10,17 8,10 1,9 1,9 11,0'],
+    S: [11, '10,17 5,19 2,14 8,9 9,3 4,0 0,3'], T: [12, '6,19 6,0', '0,19 12,19'], V: [12, '0,19 6,0 6,0 12,19'], W: [17, '0,19 4,0 4,0 8,14 8,14 12,0 12,0 17,19'],
+  };
+  const GLYPHS = Object.fromEntries(Object.entries(G).map(([c, [w, ...s]]) => [c, { w, lines: s.map((l) => l.split(' ').map((p) => p.split(',').map(Number))) }]));
+
+  function smooth(p) { // a flowing line through the points
+    const out = [p[0]];
+    for (let i = 0; i < p.length - 1; i++) {
+      const [a, b, c, d] = [p[i - 1] ?? p[i], p[i], p[i + 1], p[i + 2] ?? p[i + 1]];
+      if (b[0] === c[0] && b[1] === c[1]) continue;
+      const n = 6;
+      for (let k = 1; k <= n; k++) { const t = k / n, f = (j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3); out.push([f(0), f(1)]); }
+    }
+    return out;
+  }
+  // The habits of one writer: these stay the same in everything that this writer writes.
+  function writer(rnd) {
+    const own = {};
+    for (const [c, g] of Object.entries(GLYPHS)) own[c] = { w: g.w * rnd.between(0.93, 1.07), lines: g.lines.map((l) => { let last = null; return l.map((p, i) => { if (i && p[0] === l[i - 1][0] && p[1] === l[i - 1][1]) return last; return (last = [p[0] + rnd.between(-0.7, 0.7), p[1] + rnd.between(-0.7, 0.7)]); }); }) };
+    return { slant: rnd.between(-0.05, 0.38), wide: rnd.between(0.88, 1.12), gap: rnd.between(2.6, 4.6), own };
+  }
+  // Text to lines in document units. Writing the same text twice never gives exactly the same lines.
+  // Returns one entry per character, so that a digit can be added or replaced: { c, lines, x0, x1 }.
+  function write(w, text, x, y, size, rnd) {
+    const k = size / 19, out = [], tilt = rnd.between(-0.012, 0.012), start = x;
+    for (const c of text) {
+      if (c === ' ') { x += 9 * k * rnd.between(0.85, 1.25); continue; }
+      const g = w.own[c];
+      if (!g) throw new Error(`No letter ${c}`);
+      const h = rnd.between(0.94, 1.07), up = rnd.between(-0.7, 0.7);
+      const lines = g.lines.map((l) => { let last = null; return smooth(l.map((p, i) => { if (i && p === l[i - 1]) return last; return (last = [p[0] + rnd.between(-0.4, 0.4), p[1] + rnd.between(-0.4, 0.4)]); })).map(([a, b]) => [x + (a * w.wide + b * w.slant) * k, y - (b * h + up) * k + (x - start) * tilt]); });
+      const to = x + g.w * w.wide * k;
+      out.push({ c, lines, x0: x, x1: to });
+      x = to + w.gap * k * rnd.between(0.8, 1.2);
+    }
+    return out;
+  }
+  return { writer, write, has: (c) => c in GLYPHS };
+})();
+globalThis.Hand = Hand;
+</script>
+<script>
+'use strict';
+// Draws one part of a sheet of paper under one kind of light. No screen in here: it returns pixels, so test.js can look at them too.
+// A sheet is { seed, traces, marks }. A trace is a written or pressed line: { lines, ink, w, press }.
+//   ink: number in `inks`, or null for writing that only left an indentation; press: depth of the indentation.
+// A mark is a damaged spot: { kind: 'abrasion' | 'chemical' | 'touch', x, y, rx, ry, k }.
+const Sheet = (() => {
+  const W = 1000, H = 700;
+  const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
+  function random(text) { // the same text always gives the same row of numbers
+    let h = 1779033703;
+    for (const c of String(text)) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
+    const next = () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    next.between = (a, b) => a + (b - a) * next();
+    next.pick = (list) => list[Math.floor(next() * list.length)];
+    next.chance = (p) => next() < p;
+    next.shuffle = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    return next;
+  }
+  const dot = (x, y, s) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ s; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  function cloud(x, y, s) { // smooth noise from 0 to 1
+    const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j;
+    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+    return (dot(i, j, s) * (1 - u) + dot(i + 1, j, s) * u) * (1 - v) + (dot(i, j + 1, s) * (1 - u) + dot(i + 1, j + 1, s) * u) * v;
+  }
+
+  // ---------- inks ----------
+  // rgb: absorption in visible light. edge: wavelength (nm) where the ink becomes transparent; 9999 is an ink with carbon, which stays black.
+  // glow: infrared luminescence compared with the paper: 1 is much brighter, 0 the same, -1 dark. All invented, no real brands.
+  const infrared = (ink, nm) => 2.6 / (1 + Math.exp((nm - ink.edge) / 14));
+  const LUMINESCENCE = 720; // nm: the camera sees everything above this wavelength
+
+  // Lines to a map with the coverage (0 to 1) of every pixel, for the part of the sheet that is on screen.
+  function trace(map, view, lines, w, k = 1) {
+    const { w: pw, h: ph, x: vx, y: vy, s } = view, r = (w / 2) * s, soft = Math.max(0.7, 0.35 * s);
+    for (const l of lines) for (let i = 0; i < l.length - 1; i++) {
+      const ax = (l[i][0] - vx) * s, ay = (l[i][1] - vy) * s, dx = (l[i + 1][0] - vx) * s - ax, dy = (l[i + 1][1] - vy) * s - ay, d2 = dx * dx + dy * dy || 1e-9, m = r + soft;
+      const x0 = Math.max(0, Math.floor(Math.min(ax, ax + dx) - m)), x1 = Math.min(pw - 1, Math.ceil(Math.max(ax, ax + dx) + m)), y0 = Math.max(0, Math.floor(Math.min(ay, ay + dy) - m)), y1 = Math.min(ph - 1, Math.ceil(Math.max(ay, ay + dy) + m));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const t = clamp(((x - ax) * dx + (y - ay) * dy) / d2, 0, 1), d = Math.hypot(x - ax - t * dx, y - ay - t * dy), c = clamp((r - d) / (2 * soft) + 0.5, 0, 1) * k, j = y * pw + x;
+        if (c > map[j]) map[j] = c;
+      }
+    }
+  }
+  // A groove with sloping sides, wider than the line.
+  function groove(map, view, lines, w, k) {
+    const { w: pw, h: ph, x: vx, y: vy, s } = view, m = w * 1.1 * s;
+    for (const l of lines) for (let i = 0; i < l.length - 1; i++) {
+      const ax = (l[i][0] - vx) * s, ay = (l[i][1] - vy) * s, dx = (l[i + 1][0] - vx) * s - ax, dy = (l[i + 1][1] - vy) * s - ay, d2 = dx * dx + dy * dy || 1e-9;
+      const x0 = Math.max(0, Math.floor(Math.min(ax, ax + dx) - m)), x1 = Math.min(pw - 1, Math.ceil(Math.max(ax, ax + dx) + m)), y0 = Math.max(0, Math.floor(Math.min(ay, ay + dy) - m)), y1 = Math.min(ph - 1, Math.ceil(Math.max(ay, ay + dy) + m));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const t = clamp(((x - ax) * dx + (y - ay) * dy) / d2, 0, 1), d = Math.hypot(x - ax - t * dx, y - ay - t * dy) / m, c = d < 1 ? (1 - d * d) ** 2 * k : 0, j = y * pw + x;
+        if (c > map[j]) map[j] = c;
+      }
+    }
+  }
+
+  // light: white | infrared (nm) | luminescence | uv | side (angle in radians) | through | esda
+  // view: { x, y, s, w, h }: top left corner in sheet units, pixels per unit and size in pixels.
+  // print: optional map of the printed form with the same size, 0 to 255.
+  function draw(sheet, inks, light, view, { nm = 850, angle = 0, print = null } = {}) {
+    const { w, h, x: vx, y: vy, s } = view, n = w * h, data = new Uint8ClampedArray(n * 4), seed = Math.floor(random(sheet.seed)() * 1e9);
+    const used = [...new Set(sheet.traces.map((t) => t.ink))].filter((i) => i !== null), cover = used.map(() => new Float32Array(n));
+    const pressed = light === 'side' || light === 'esda', deep = pressed && new Float32Array(n), scuff = new Float32Array(n), stain = new Float32Array(n), touch = new Float32Array(n);
+    for (const t of sheet.traces) {
+      if (t.ink !== null && light !== 'esda') trace(cover[used.indexOf(t.ink)], view, t.lines, t.w, t.k ?? 1);
+      if (pressed && t.press) groove(deep, view, t.lines, t.w, t.press);
+    }
+    for (const m of sheet.marks) {
+      const map = { abrasion: scuff, chemical: stain, touch }[m.kind];
+      for (let y = Math.max(0, Math.floor((m.y - m.ry * 1.4 - vy) * s)); y < Math.min(h, (m.y + m.ry * 1.4 - vy) * s); y++) for (let x = Math.max(0, Math.floor((m.x - m.rx * 1.4 - vx) * s)); x < Math.min(w, (m.x + m.rx * 1.4 - vx) * s); x++) {
+        const px = x / s + vx, py = y / s + vy, d = Math.hypot((px - m.x) / m.rx, (py - m.y) / m.ry) + (cloud(px / 9, py / 9, seed + 7) - 0.5) * 0.45, c = clamp((1.05 - d) * 4, 0, 1) * m.k, j = y * w + x;
+        if (c > map[j]) map[j] = c;
+      }
+    }
+    // Height of the paper: grooves, rough spots and the grain itself.
+    const height = pressed && new Float32Array(n);
+    if (light === 'side') for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) { const px = x / s + vx, py = y / s + vy; height[j] = -deep[j] + 0.1 * cloud(px / 2.2, py / 2.2, seed) + 0.12 * cloud(px / 60, py / 60, seed + 3) + scuff[j] * 0.75 * cloud(px / 1.7, py / 2.6, seed + 5); }
+    const cx = Math.cos(angle), cy = Math.sin(angle), step = Math.max(1, Math.round(s)), per = s / step;
+    for (let y = 0, j = 0; y < h; y++) for (let x = 0; x < w; x++, j++) {
+      const px = x / s + vx, py = y / s + vy, ix = Math.floor(px * 1.6), iy = Math.floor(py * 1.6), grain = dot(ix, iy, seed) - 0.5, toner = print ? (print[j] / 255) * 2.4 : 0;
+      let r, g, b;
+      if (light === 'white') {
+        let ar = toner, ag = toner, ab = toner;
+        for (let i = 0; i < used.length; i++) { const c = cover[i][j]; if (c) { const a = inks[used[i]].rgb; ar += c * a[0]; ag += c * a[1]; ab += c * a[2]; } }
+        const p = 0.955 + grain * 0.025 - scuff[j] * 0.03 * cloud(px / 3, py / 3, seed + 5), q = stain[j] * 0.025;
+        r = p * Math.exp(-ar); g = (p - q * 0.4) * Math.exp(-ag); b = (p - 0.012 - q) * Math.exp(-ab);
+      } else if (light === 'infrared') {
+        let a = toner;
+        for (let i = 0; i < used.length; i++) a += cover[i][j] * infrared(inks[used[i]], nm);
+        r = g = b = (0.86 + grain * 0.03) * Math.exp(-a);
+      } else if (light === 'luminescence') {
+        let a = toner, add = 0;
+        for (let i = 0; i < used.length; i++) { const c = cover[i][j]; if (c) { const k = inks[used[i]]; a += c * (infrared(k, LUMINESCENCE + 60) + Math.max(0, -k.glow) * 1.6); add += c * Math.max(0, k.glow) * 0.6; } }
+        for (const o of used) if (inks[o].edge > 900) add *= 1 - 0.9 * cover[used.indexOf(o)][j]; // an opaque ink on top hides the glow below it
+        r = g = b = (0.27 + grain * 0.07 + stain[j] * 0.05) * Math.exp(-a) + add * (1 + grain * 0.25);
+      } else if (light === 'uv') {
+        let a = toner;
+        for (let i = 0; i < used.length; i++) { const k = inks[used[i]]; a += cover[i][j] * 0.75 * Math.max(k.rgb[0], k.rgb[2], k.uv ?? 0); }
+        const p = (0.72 + grain * 0.06) * (1 - 0.35 * scuff[j]) * Math.exp(-a), q = stain[j];
+        r = p * (0.36 + 0.5 * q); g = p * (0.52 + 0.42 * q); b = p * (1.12 - 0.42 * q);
+      } else if (light === 'through') {
+        let a = toner;
+        for (let i = 0; i < used.length; i++) { const k = inks[used[i]].rgb; a += cover[i][j] * 0.6 * (k[0] + k[1] + k[2]) / 3; }
+        const p = (0.6 + 0.17 * (cloud(px / 7, py / 7, seed + 1) - 0.5) + 0.12 * (cloud(px / 2.5, py / 2.5, seed + 2) - 0.5) + scuff[j] * 0.2) * Math.exp(-a);
+        r = p * 1.12; g = p * 1.03; b = p * 0.86;
+      } else if (light === 'side') {
+        const X = clamp(x, step, w - 1 - step), Y = clamp(y, step, h - 1 - step), J = Y * w + X;
+        const slope = ((height[J + step] - height[J - step]) * cx + (height[J + step * w] - height[J - step * w]) * cy) * per;
+        let a = toner;
+        for (let i = 0; i < used.length; i++) { const k = inks[used[i]].rgb; a += cover[i][j] * 0.7 * (k[0] + k[1] + k[2]) / 3; }
+        const p = clamp(0.5 + slope * 0.85 + grain * 0.05, 0.04, 1) * Math.exp(-a);
+        r = p * 1.06; g = p; b = p * 0.9;
+      } else { // esda: grey film with toner in the grooves; touching and wear give dirt
+        const speck = dot(Math.floor(px * 1.3), Math.floor(py * 1.3), seed + 9), dirt = cloud(px / 80, py / 45, seed + 4) * 0.1 + touch[j] * (0.16 + 0.22 * cloud(px / 3, py / 14, seed + 6));
+        const d = deep[j] * (sheet.esda ?? 1), a = d * (1.7 + 0.8 * (speck - 0.5)) + dirt * (0.6 + 0.8 * speck) + (speck > 0.985 ? 0.35 : 0) + scuff[j] * 0.35 * speck + (print ? 0.12 * print[j] / 255 : 0);
+        r = g = b = (0.86 + grain * 0.05) * Math.exp(-a);
+      }
+      const i = j * 4;
+      data[i] = r * 255; data[i + 1] = g * 255; data[i + 2] = b * 255; data[i + 3] = 255;
+    }
+    return { w, h, data };
+  }
+  return { W, H, LUMINESCENCE, clamp, random, infrared, draw };
+})();
+globalThis.Sheet = Sheet;
+</script>
+<script>
+'use strict';
+// Turns a code such as I2-4821 into an exercise and scores the answers. No screen in here.
+// I = compare inks, P = read indentations, W = find alterations; then the level (1 to 3) and a number of four digits.
+const Exercise = (() => {
+  const { random } = Sheet;
+  const LETTERS = 'IPW';
+  function parse(text) {
+    const m = /^\s*([IPW])\s*([1-3])\s*-?\s*(\d{4})\s*$/i.exec(text);
+    return m && { mode: m[1].toUpperCase(), level: Number(m[2]), code: `${m[1].toUpperCase()}${m[2]}-${m[3]}` };
+  }
+  const newCode = (mode, level) => `${mode}${level}-${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`;
+
+  // ---------- inks ----------
+  const BLUE = [1.9, 1.25, 0.32], BLACK = [2.0, 2.0, 1.85];
+  // Two inks count as different only when a view shows it clearly: see visible() below.
+  function ink(rnd, colour, own = {}) {
+    const base = colour === 'blue' ? BLUE : BLACK;
+    return { rgb: base.map((x) => x * rnd.between(0.97, 1.03)), edge: rnd.between(700, 730), glow: 0, ...own };
+  }
+  // A pair that differs in one way: in colour, in the infrared or only in luminescence.
+  function pair(rnd, how) {
+    const colour = rnd.pick(['blue', 'black']);
+    if (how === 'colour') { const a = ink(rnd, 'blue', { edge: 710 }); return [a, { ...a, rgb: rnd.pick([[1.5, 1.75, 0.35], [2.0, 0.85, 0.5]]), edge: 780 }]; }
+    if (how === 'infrared') { const low = rnd.between(690, 740), a = ink(rnd, colour, { edge: low }), b = { ...a, edge: rnd.chance(0.35) ? 9999 : low + rnd.between(90, 150) }; return rnd.chance(0.5) ? [a, b] : [b, a]; }
+    const a = ink(rnd, colour, { edge: rnd.between(690, 720), glow: 1 }), b = { ...a, glow: rnd.pick([-1, 0]) };
+    return rnd.chance(0.5) ? [a, b] : [b, a];
+  }
+  const differ = (a, b) => ({ colour: a.rgb.reduce((s, x, i) => s + Math.abs(x - b.rgb[i]), 0) > 0.6, infrared: Math.abs(Math.min(a.edge, 1100) - Math.min(b.edge, 1100)) > 60, luminescence: Math.abs(a.glow - b.glow) > 0.6 });
+
+  // ---------- paper with a form ----------
+  // form: { title, rows: [{ label, y }], lines } in sheet units; the screen draws it in a normal typeface.
+  const FIRST = ['Jan', 'Anna', 'Karel', 'Marit', 'Pieter', 'Sanne', 'Bram', 'Femke', 'Hanna', 'Daan', 'Lotte', 'Wim'], LAST = ['Bakker', 'de Wit', 'Dekker', 'Jansen', 'Kuiper', 'Meijer', 'Smit', 'Visser', 'Hendriks', 'van Dam'], TOWN = ['Breda', 'Tilburg', 'Delft', 'Leiden', 'Almelo', 'Weert'];
+  const money = (rnd, lo, hi) => `${Math.floor(rnd.between(lo, hi))},${rnd.pick(['00', '50', '25', '75'])}`;
+  const date = (rnd) => `${1 + Math.floor(rnd() * 28)}-${1 + Math.floor(rnd() * 12)}-2026`;
+  const name = (rnd) => `${rnd.pick(FIRST)} ${rnd.pick(LAST)}`;
+  const lines = (chars) => chars.flatMap((c) => c.lines);
+
+  function inks(code, level, rnd) {
+    const how = rnd.chance(0.27) ? 'none' : level === 1 ? rnd.pick(['colour', 'infrared', 'infrared']) : level === 2 ? rnd.pick(['infrared', 'luminescence']) : rnd.pick(['luminescence', 'luminescence', 'infrared']);
+    const list = how === 'none' ? [ink(rnd, rnd.pick(['blue', 'black']), { glow: rnd.pick([-1, 0, 1]), edge: rnd.pick([700, 760, 820]) })] : pair(rnd, how), n = 6;
+    const wanted = how === 'none' ? 0 : rnd.pick(level === 1 ? [1, 1, 2] : [1, 2, 3]), odd = new Set(rnd.shuffle([1, 2, 3, 4, 5]).slice(0, wanted));
+    const w = Hand.writer(rnd), traces = [], rows = [], goods = rnd.shuffle(['Papier', 'Koffie', 'Benzine', 'Postzegels', 'Schroeven', 'Verf', 'Lampen', 'Bloemen', 'Sleutels', 'Tape']);
+    const words = goods.filter((x) => [...x].every(Hand.has));
+    for (let i = 0; i < n; i++) {
+      const y = 205 + i * 78, k = odd.has(i) ? 1 : 0;
+      // The pressure differs per line: a darker line is not another ink.
+      const thick = rnd.between(2.5, 3.3), dark = level === 1 ? rnd.between(0.92, 1) : rnd.between(0.74, 1);
+      for (const [text, x] of [[date(rnd), 105], [words[i], 385], [`${money(rnd, 4, 95)}`, 760]]) traces.push({ lines: lines(Hand.write(w, text, x, y, 33, rnd)), ink: k, w: thick, k: dark, press: 0.5 });
+      rows.push({ y: y + 14, n: i + 1 });
+    }
+    return { sheet: { seed: code, traces, marks: [] }, inks: list, form: { title: 'cashbook', columns: [[105, 'date'], [385, 'what'], [760, 'amount']], rows }, how, odd, truth: how === 'none' ? 'alike' : 'different', views: ['white', 'infrared', 'luminescence', 'uv'] };
+  }
+
+  // ---------- indentations ----------
+  const NOTES = [(r) => ['Bel', `06-${digits(r, 8)}`], (r) => ['Kluis', `code ${digits(r, 6)}`], (r) => ['Kenteken', `${digits(r, 2)}-${r.pick(['HKP', 'RTB', 'SPL', 'TKR'])}-${1 + Math.floor(r() * 9)}`], (r) => ['Rekening', `€ ${digits(r, 4)},${digits(r, 2)}`]];
+  const digits = (r, n) => Array.from({ length: n }, (_, i) => Math.floor(r() * (i ? 10 : 9)) + (i ? 0 : 1)).join('');
+  // A note: the same lines on the note itself and as grooves in the sheet below it.
+  function note(rnd, w, text, x, y) { return text.map((s, i) => Hand.write(w, s, x + i * 14, y + i * 105, 56, rnd)); }
+  function indentations(code, level, rnd) {
+    const w = Hand.writer(rnd), kind = Math.floor(rnd() * NOTES.length), text = NOTES[kind](rnd), x = rnd.between(130, 300), y = rnd.between(210, 400);
+    const main = note(rnd, w, text, x, y), wet = level > 1 && rnd.chance(0.2);
+    const press = wet ? 0.8 : [0.95, 0.5, 0.3][level - 1], traces = [{ lines: lines(main.flat()), ink: null, w: 4, press }], marks = [], list = [];
+    if (level > 1) { // writing on the sheet itself, and in level 3 weak grooves of an older note
+      list.push(ink(rnd, 'blue'));
+      const own = Hand.writer(rnd);
+      [`Lijst ${date(rnd)}`, name(rnd)].forEach((s, i) => traces.push({ lines: lines(Hand.write(own, s, rnd.between(80, 330), y + (i ? 190 : -90) + rnd.between(-12, 12), 36, rnd)), ink: 0, w: 3, press: 0.3 }));
+    }
+    if (level === 3) traces.push({ lines: lines(note(rnd, w, NOTES[(kind + 1) % NOTES.length](rnd), x + rnd.between(60, 150), y + rnd.between(35, 60)).flat()), ink: null, w: 4, press: 0.13 });
+    for (let i = 0; i < level * 2; i++) marks.push({ kind: 'touch', x: rnd.between(60, 940), y: rnd.between(60, 640), rx: rnd.between(28, 44), ry: rnd.between(38, 60), k: rnd.between(0.4, 1) });
+    // Four notes: the real one, the same text written again, and other texts. In some exercises the real one is missing.
+    const present = !rnd.chance(0.3), again = () => note(rnd, w, text, x + rnd.between(-2, 2), y + rnd.between(-2, 2));
+    const near = () => { const t = [...text], s = [...t[1]], at = s.map((c, i) => (/\d/.test(c) ? i : -1)).filter((i) => i >= 0), i = at[Math.floor(rnd() * at.length)]; s[i] = String((Number(s[i]) + 1 + Math.floor(rnd() * 8)) % 10); return note(rnd, w, [t[0], s.join('')], x + rnd.between(-2, 2), y + rnd.between(-2, 2)); };
+    const cards = rnd.shuffle([{ real: present, chars: present ? main : again() }, { chars: again() }, { chars: near() }, { chars: level === 1 ? note(rnd, Hand.writer(rnd), text, x, y) : near() }]);
+    return { sheet: { seed: code, traces, marks, esda: wet ? 0 : 1 }, inks: list, form: null, wet, answer: text[1], notes: cards.map((c) => lines(c.chars.flat())), truth: present ? cards.findIndex((c) => c.real) : -1, views: ['white', 'side', 'esda'] };
+  }
+
+  // ---------- alterations ----------
+  const KINDS = ['addition', 'overwriting', 'abrasion', 'chemical', 'obliteration'];
+  // Which digit can be turned into which by adding strokes. The lines use the grid of hand.js.
+  const OVER = { 1: { 4: ['5,19 -4,6 -4,6 7,6'], 7: ['-4,18 5,19', '1,10 8,10'], 9: ['5,13 0,10 -3,14 1,19 5,18'] }, 3: { 8: ['5,10 1,14 5,19', '4,10 0,5 5,0'] }, 5: { 6: ['1,11 0,5 4,0'] }, 0: { 9: ['10,14 11,8 9,-3'], 6: ['8,20 3,17 1,11'] }, 6: { 8: ['3,13 4,19 9,17 7,9'] } };
+  const FIELDS = ['date', 'name', 'item', 'amount', 'paid'];
+  function alterations(code, level, rnd) {
+    const w = Hand.writer(rnd), none = rnd.chance(0.18), kind = none ? null : rnd.pick(KINDS), size = 38, X = 330, yOf = (i) => 225 + i * 88;
+    const title = rnd.pick(['receipt', 'loan', 'invoice']), colour = rnd.pick(['blue', 'black']);
+    // 0 is the ink of the document, 1 the ink of the alteration.
+    const same = level === 3 && rnd.chance(0.5), a = ink(rnd, colour, { edge: rnd.between(690, 730), glow: same ? 1 : rnd.pick([0, 1]) });
+    let b = same ? { ...a, glow: rnd.pick([-1, 0]) } : { ...a, edge: a.edge + rnd.between(95, 150), glow: -1 };
+    const values = { date: date(rnd), name: name(rnd), item: rnd.pick(['Fiets', 'Laptop', 'Reparatie dak', 'Huur schuur', 'Piano']), amount: money(rnd, 110, 890), paid: rnd.pick(['Contant', 'Bank']) };
+    const chars = {}, traces = [], marks = [], put = (list, k, more = {}) => traces.push({ lines: lines(list), ink: k, w: 3.1, press: 0.45, ...more });
+    const line = (f, text, x = X, lower = 0) => Hand.write(w, text, x, yOf(FIELDS.indexOf(f)) + lower, size, rnd);
+    let field = null, original = null, now = null, readable = true, inksLeft = null;
+    if (kind === 'addition') { // a digit in front of the amount
+      field = 'amount'; original = values.amount; const d = String(1 + Math.floor(rnd() * 9));
+      now = d + original; chars.amount = line('amount', original, X + 27); const front = line('amount', d, X + 2);
+      put(front, 1); put(chars.amount, 0);
+    } else if (kind === 'overwriting') {
+      field = rnd.pick(['amount', 'amount', 'date']);
+      const from = rnd.pick(Object.keys(OVER)), to = rnd.pick(Object.keys(OVER[from]));
+      original = field === 'amount' ? `${from === '0' ? '2' : from}${from === '0' ? 0 : Math.floor(rnd() * 10)}${Math.floor(rnd() * 10)},${rnd.pick(['00', '50'])}` : `1${from}-${1 + Math.floor(rnd() * 9)}-2026`;
+      const at = field === 'amount' ? (from === '0' ? 1 : 0) : 1;
+      now = original.slice(0, at) + to + original.slice(at + 1);
+      chars[field] = line(field, original); put(chars[field], 0);
+      const c = chars[field][at], k = size / 19, y0 = yOf(FIELDS.indexOf(field));
+      const extra = OVER[from][to].map((l) => l.split(' ').map((p) => p.split(',').map(Number)).map(([p, q]) => [c.x0 + (p * w.wide + q * w.slant) * k, y0 - q * k]));
+      traces.push({ lines: extra, ink: 1, w: 3.3, press: 0.5 });
+    } else if (kind === 'abrasion' || kind === 'chemical') { // taken away, and something else written over it
+      field = rnd.pick(['amount', 'amount', 'name', 'date']);
+      original = values[field]; do now = { amount: () => money(rnd, 910, 2900), name: () => name(rnd), date: () => date(rnd) }[field](); while (now === original);
+      const old = line(field, original); chars[field] = line(field, now, X + rnd.between(5, 12), rnd.pick([-7, 6]));
+      const left = [0.2, 0.13, 0.08][level - 1];
+      // What is left of the old ink: a little colour, and more luminescence. Erasing does not flatten the groove.
+      inksLeft = { rgb: a.rgb.map((x) => x * left * (kind === 'chemical' ? 0.6 : 1)), edge: 600, glow: 0.62, uv: kind === 'chemical' ? 1.1 : 0 };
+      traces.push({ lines: lines(old), ink: 2, w: 3.1, press: 0.5 }); put(chars[field], 1);
+      const x1 = old.at(-1).x1, y = yOf(FIELDS.indexOf(field)) - 13;
+      marks.push({ kind, x: (X + x1) / 2, y, rx: (x1 - X) / 2 + 22, ry: 34, k: [1, 0.75, 0.5][level - 1] });
+    } else if (kind === 'obliteration') { // scribbled over; ink with carbon keeps the secret
+      field = rnd.pick(['name', 'amount', 'item']); original = values[field]; now = null; readable = !rnd.chance(level === 1 ? 0.15 : 0.35);
+      const opaque = !readable, y = yOf(FIELDS.indexOf(field));
+      // The writing below has to stay dark where the scribble is already transparent, or shine through it.
+      Object.assign(a, { edge: 820, glow: 0 }); b = { ...a, edge: opaque ? 9999 : 715, glow: 0, rgb: a.rgb.map((x) => x * 1.15) };
+      chars[field] = line(field, original); put(chars[field], 0, { press: 0.2 });
+      const x1 = chars[field].at(-1).x1 + 8;
+      for (let k = 0; k < 3; k++) { const l = []; for (let x = X - 8, i = 0; x < x1; x += 4.2, i++) l.push([x + rnd.between(-2, 2), y + (i % 2 ? 9 : -36) + rnd.between(-3, 3)]); traces.push({ lines: [l], ink: 1, w: 4.6, press: 0.55 }); }
+    }
+    for (const f of FIELDS) if (!chars[f]) { chars[f] = line(f, values[f]); put(chars[f], 0); }
+    // Things that look odd but are normal: a line pressed harder and a greasy spot.
+    if (level > 1) { const f = rnd.pick(FIELDS.filter((x) => x !== field)), t = traces.find((x) => x.lines[0] === chars[f][0].lines[0]); t.w = 3.7; }
+    traces.sort((p, q) => (p.ink ?? 0) - (q.ink ?? 0));
+    const erased = kind === 'abrasion' || kind === 'chemical';
+    return { sheet: { seed: code, traces, marks }, inks: [a, b, ...(erased ? [inksLeft] : [])], form: { title, fields: FIELDS.map((f, i) => ({ f, y: yOf(i) })) }, kind, field, original, now, readable, truth: field ?? 'none', views: ['white', 'side', 'through', 'infrared', 'luminescence', 'uv'] };
+  }
+
+  const build = (code) => { const p = parse(code); return { ...p, ...{ I: inks, P: indentations, W: alterations }[p.mode](p.code, p.level, random(`exercise ${p.code}`)) }; };
+
+  // ---------- scores ----------
+  const plain = (s) => String(s ?? '').toUpperCase().replace(/CODE|TEL|€/g, '').replace(/[^A-Z0-9]/g, '');
+  // How many characters are right, in order; capitals, spaces, dots and dashes do not count.
+  function scoreText(answer, given) {
+    const a = plain(answer), b = plain(given); let good = 0;
+    for (let i = 0; i < a.length; i++) if (a[i] === b[i]) good++;
+    return { good: b.length > a.length ? Math.max(0, good - (b.length - a.length)) : good, total: a.length, right: a === b };
+  }
+  const scoreLines = (ex, chosen) => { const missed = [...ex.odd].filter((i) => !chosen.has(i)), extra = [...chosen].filter((i) => !ex.odd.has(i)); return { missed, extra, right: !missed.length && !extra.length }; };
+  const scoreNote = (ex, i) => ex.truth === i;
+  return { LETTERS, KINDS, FIELDS, OVER, parse, newCode, build, differ, plain, scoreText, scoreLines, scoreNote };
+})();
+globalThis.Exercise = Exercise;
+</script>
+<script>
+'use strict';
+// Both languages need the same keys; test.js checks that.
+{
+const S = {
+  indent: 'https://www.swgdoc.org/documents/SWGDOC%20Standard%20for%20Indentation%20Examinations.pdf', ink: 'https://www.swgdoc.org/documents/SWGDOC%20Standard%20for%20Test%20Methods%20for%20Forensic%20Writing%20Ink%20Comparison.pdf',
+  altered: 'https://www.swgdoc.org/documents/SWGDOC%20Standard%20for%20Examination%20of%20Altered%20Documents.pdf', terms: 'https://www.nvvb.nl/media/filer_public/94/a3/94a3ee9e-70e7-4592-9df3-f8169ebac304/vakbijlage_bureau_documenten_versie_april_2023.pdf',
+  lincoln: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8626677', erased: 'https://www.ojp.gov/ncjrs/virtual-library/abstracts/detection-nonvisible-writings-infrared-luminescence-and-ultraviolet', thick: 'https://www.ojp.gov/ncjrs/virtual-library/abstracts/comparison-near-infrared-light-photography-and-middle-infrared',
+  pages: 'https://www.lkouniv.ac.in/site/writereaddata/siteContent/202003241550009315kamyani_vajpayee_Indented_writing.pdf', added: 'https://medwinpublishers.com/IJFSC/application-of-ink-chemistry-to-unveil-document-forgeries.pdf', edd: 'https://en.wikipedia.org/wiki/Electrostatic_detection_device',
+};
+globalThis.TEXT = {
+  nl: {
+    app: 'Documentonderzoek Oefenen', modeI: 'Inkt', modeP: 'Doordruk', modeW: 'Wijziging',
+    level: 'Niveau', level_1: 'Duidelijk', level_2: 'Gemiddeld', level_3: 'Moeilijk', code: 'Code', openCode: 'Openen', next: 'Volgende oefening', badCode: 'Een code ziet eruit als I2-4821.',
+    view_white: 'Wit licht', view_infrared: 'Infrarood', view_luminescence: 'IR-luminescentie', view_uv: 'UV', view_side: 'Strijklicht', view_through: 'Doorvallend licht', view_esda: 'ESDA',
+    about_white: 'Het vel zoals je het met het oog ziet.', about_infrared: 'Hoe het vel infrarood weerkaatst. Schuif de golflengte op en let op welke inkt eerder verdwijnt.', about_luminescence: 'Belicht met groenblauw licht; de camera ziet alleen wat boven 720 nm oplicht. Inkt kan lichter, even licht of donkerder zijn dan het papier.',
+    about_uv: 'Langgolvig UV. Papier licht vaak blauw op; de meeste inkt blijft donker.', about_side: 'Licht dat laag over het papier valt. Lijnen die met het licht meelopen, zie je slecht: draai de lamp.', about_through: 'Licht van achteren. Dunner papier is lichter.', about_esda: 'Elektrostatische opname: toner hecht in groeven die het oog niet ziet, maar ook op vuil en vingerplekken.',
+    nm: 'Golflengte', side: 'Lichtrichting', whole: 'Heel', zoomIn: 'Inzoomen', zoomOut: 'Uitzoomen', fieldName: 'Het onderzochte vel onder:',
+    check: 'Controleren', right: 'Goed.', notRight: 'Dat klopt niet.', itIs: 'Het is: {x}.', itSays: 'Er staat: {x}', partly: '{n} van de {total} tekens zijn goed.', line: 'Regel {n}',
+    form_cashbook: 'Kasboek', form_receipt: 'Kwitantie', form_loan: 'Schuldbekentenis', form_invoice: 'Rekening', formNo: 'Nr. {n}', form_date: 'Datum', form_what: 'Omschrijving', form_amount: 'Bedrag in euro', form_name: 'Naam', form_item: 'Waarvoor', form_paid: 'Betaald per', form_none: 'Geen sporen van een wijziging',
+    ask_lines: 'Welke regels zijn met een andere inkt geschreven dan regel 1?', linesHow: 'Vergelijk de inkt onder elk licht. Dikker of donkerder schrift alleen is geen andere inkt.', noneDiffer: 'Ik zie geen verschil',
+    oddLines: 'Andere inkt: regel {list}.', how_colour: 'Het verschil in kleur is al in wit licht te zien.', how_infrared: 'De ene inkt wordt in infrarood bij een kortere golflengte doorzichtig dan de andere.', how_luminescence: 'In wit licht en infrarood zijn ze gelijk. Alleen de luminescentie verschilt.', how_none: 'Alle regels gedragen zich onder elk licht hetzelfde. Verschillen in dikte en donkerte komen hier van de schrijfdruk.',
+    ask_report: 'Wat mag je hieruit opschrijven?', c_pen: 'Alles is met dezelfde pen geschreven', c_alike: 'De inkten zijn met dit onderzoek niet te onderscheiden', c_different: 'Er zijn minstens twee verschillende inkten gebruikt', c_later: 'De afwijkende regels zijn later toegevoegd',
+    why_alike: 'Overeenkomst betekent: dezelfde samenstelling, of twee die op dit niveau gelijk zijn. Van een inkt bestaan veel pennen, dus “dezelfde pen” of “dezelfde inkt” kun je zo niet aantonen.', why_different: 'Een duidelijk en herhaalbaar verschil wijst op een andere inkt. Het zegt niet wanneer een regel is geschreven, door wie, of dat er iets niet klopt.',
+    ask_indent: 'Welk nummer, kenteken of bedrag staat in de doordruk?', indentHow: 'Neem de regel met de cijfers over. Spaties, streepjes en punten tellen niet mee.', indentHow3: 'Er zitten doordrukken van twee notities in het vel. Neem de regel met de cijfers over uit de sterkste. Spaties, streepjes en punten tellen niet mee.',
+    wetWhy: 'Dit vel is nat geweest. ESDA werkt dan niet goed, maar diepe groeven kunnen met strijklicht nog zichtbaar zijn. Daarom gebruik je beide methoden.',
+    ask_note: 'Welke notitie lag op dit vel toen hij werd geschreven?', noteHow: 'Leg een notitie over het vel en vergelijk de lijnen. Dezelfde tekst is niet genoeg: vorm en afstand van elke letter moeten passen.', note: 'Notitie {n}', lay: 'Leg {n} op', choose: 'Kies {n}', noNote: 'Geen van deze vier',
+    noteIs: 'Notitie {n} past lijn voor lijn.', noteNone: 'Geen van de vier past. Er kan nog een notitie zijn die je niet hebt.', noteMeans: 'Past een notitie precies, dan lag dit vel eronder, direct of met vellen ertussen. Je weet daarmee niet wie schreef of wanneer.',
+    ask_where: 'Waar is dit document gewijzigd?', whereHow: 'Bekijk elk veld onder elk licht. Soms is er niets gewijzigd.', noneMeans: 'Er zijn geen sporen van een wijziging gevonden. Dat bewijst niet dat het document echt is: een toevoeging met dezelfde inkt zie je zo misschien niet.',
+    ask_kind: 'Hoe is het gewijzigd?', k_addition: 'Cijfer ervoor gezet', k_overwriting: 'Cijfer veranderd met extra lijnen', k_abrasion: 'Weggekrast en opnieuw beschreven (mechanische radering)', k_chemical: 'Opgelost en opnieuw beschreven (chemische radering)', k_obliteration: 'Doorgehaald tot het onleesbaar was',
+    why_addition: 'Het eerste cijfer reageert anders op infrarood of luminescentie dan de rest van het bedrag. Het staat ook krap in de regel.', why_overwriting: 'Een deel van één cijfer reageert anders dan de rest. Bij vergroting zie je dat er lijnen bij zijn gezet.', why_abrasion: 'De vezels zijn ruw in strijklicht en het papier is dunner in doorvallend licht. Resten van de oude inkt zijn nog zichtbaar te maken.', why_chemical: 'Het papier is niet ruw of dunner, maar er is een vlek in UV. Resten van de oude inkt zijn nog zichtbaar te maken.', why_obliteration: 'Er ligt een laag inkt over de tekst.',
+    ask_original: 'Wat stond er eerst in dit veld?', originalHow: 'Neem het hele veld over zoals het eerst was. Spaties, streepjes en komma’s tellen niet mee.', unreadable: 'Niet meer leesbaar te maken',
+    from_addition: 'De toegevoegde inkt verdwijnt in infrarood later of licht anders op. Trek dat cijfer eraf.', from_overwriting: 'Kies een licht waarin de twee inkten verschillen: zo zie je welke lijnen erbij zijn gezet.', from_abrasion: 'Resten inkt tussen de vezels lichten op bij IR-luminescentie.', from_chemical: 'Resten inkt zijn zichtbaar bij IR-luminescentie en in UV.', from_obliteration: 'De bovenste inkt wordt in infrarood eerder doorzichtig dan de onderste.', from_opaque: 'De bovenste inkt bevat koolstof en blijft in infrarood zwart. Dan is “niet leesbaar” het juiste antwoord. In het echt kun je nog andere methoden proberen.',
+    controlsTitle: 'Bediening', controls: ['Kies boven het vel een soort licht. Bij infrarood en strijklicht verschijnt een schuif.', 'Vergroot met het scrollwiel, twee vingers of de knoppen. Sleep daarna om te schuiven.', 'Met het toetsenbord: klik of tab naar het vel, vergroot met + en −, schuif met de pijltjes.', 'Een code geeft altijd dezelfde oefening. Zo kun je er een delen.'],
+    resultsTitle: 'Jouw resultaten', noResults: 'Nog geen antwoorden.', ofTotal: '{n} van {total} goed', clear: 'Resultaten wissen', n_lines: 'Afwijkende regels', n_report: 'Conclusie over inkt', n_indent: 'Doordruk gelezen', n_note: 'Notitie gekozen', n_where: 'Gewijzigd veld', n_kind: 'Soort wijziging', n_original: 'Oorspronkelijke tekst', n_falseNote: 'Verkeerde notitie aangewezen', n_falseAlarm: 'Wijziging gemeld die er niet was',
+    limits: ['Alles is door dit programma getekend en verzonnen: namen, bedragen, handschriften en inkten. Er zitten geen echte documenten of zaken in.', 'Dit is oefenmateriaal, geen opleiding tot deskundige. Gebruik het niet voor zaken.', 'De beelden zijn schematisch. Echte inkten verschillen vaak minder duidelijk en echt papier heeft meer vlekken en vouwen.', 'Eigen keuzes: hoe sterk inkten verschillen en hoe vaak er niets te vinden is.', 'Niet met een bron gecontroleerd: hoe een chemische radering er in UV uitziet, dat koolstofinkt in infrarood zwart blijft en hoe schrift op het vel zelf er op een ESDA-opname uitziet.', 'Niet opgenomen: volgorde van kruisende lijnen, vervangen bladzijden, stempels, drukwerk en vergelijking van handschrift.'],
+    sourcesTitle: 'Bronnen', sources: [['SWGDOC: onderzoek van doordrukken', S.indent], ['SWGDOC: vergelijken van schrijfinkt', S.ink], ['SWGDOC: onderzoek van gewijzigde documenten', S.altered], ['NVVB: vakbijlage Bureau Documenten 2023 (Nederlandse termen)', S.terms], ['Weggekrast cijfer in een document van Lincoln: strijklicht en doorvallend licht', S.lincoln], ['Onzichtbaar schrift met luminescentie en UV (1991)', S.erased], ['Doorgehaald schrift lezen met infrarood (2004)', S.thick], ['Toegevoegde lijnen en inktresten (2024)', S.added], ['Doordruk meerdere vellen diep', S.pages], ['Wikipedia: ESDA en vocht', S.edd]],
+    networkSealed: 'Alles gebeurt op je eigen apparaat.',
+  },
+  en: {
+    app: 'Document Examination Practice', modeI: 'Ink', modeP: 'Indentation', modeW: 'Alteration',
+    level: 'Level', level_1: 'Clear', level_2: 'Medium', level_3: 'Hard', code: 'Code', openCode: 'Open', next: 'Next exercise', badCode: 'A code looks like I2-4821.',
+    view_white: 'White light', view_infrared: 'Infrared', view_luminescence: 'IR luminescence', view_uv: 'UV', view_side: 'Side light', view_through: 'Transmitted light', view_esda: 'ESDA',
+    about_white: 'The sheet as the eye sees it.', about_infrared: 'How the sheet reflects infrared. Move the wavelength up and watch which ink disappears first.', about_luminescence: 'Lit with blue-green light; the camera only sees what glows above 720 nm. Ink can be lighter than the paper, the same or darker.',
+    about_uv: 'Long-wave UV. Paper often glows blue; most ink stays dark.', about_side: 'Light that falls low across the paper. Lines that run along with the light are hard to see: turn the lamp.', about_through: 'Light from behind. Thinner paper is lighter.', about_esda: 'Electrostatic image: toner sticks in grooves that the eye cannot see, but also to dirt and finger marks.',
+    nm: 'Wavelength', side: 'Light direction', whole: 'Whole', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fieldName: 'The examined sheet under:',
+    check: 'Check', right: 'Correct.', notRight: 'That is not right.', itIs: 'It is: {x}.', itSays: 'It says: {x}', partly: '{n} of the {total} characters are correct.', line: 'Line {n}',
+    form_cashbook: 'Cash book', form_receipt: 'Receipt', form_loan: 'Acknowledgement of debt', form_invoice: 'Invoice', formNo: 'No. {n}', form_date: 'Date', form_what: 'Description', form_amount: 'Amount in euros', form_name: 'Name', form_item: 'For', form_paid: 'Paid by', form_none: 'No signs of an alteration',
+    ask_lines: 'Which lines are written with another ink than line 1?', linesHow: 'Compare the ink under every light. Thicker or darker writing alone is not another ink.', noneDiffer: 'I see no difference',
+    oddLines: 'Other ink: line {list}.', how_colour: 'The difference in colour already shows in white light.', how_infrared: 'One ink becomes transparent in infrared at a shorter wavelength than the other.', how_luminescence: 'They are the same in white light and infrared. Only the luminescence differs.', how_none: 'All lines behave the same under every light. Differences in thickness and darkness here come from writing pressure.',
+    ask_report: 'What may you write down from this?', c_pen: 'Everything was written with the same pen', c_alike: 'The inks cannot be told apart with this examination', c_different: 'At least two different inks were used', c_later: 'The deviating lines were added later',
+    why_alike: 'Agreement means: the same formula, or two that are alike at this level. Many pens hold the same ink, so this cannot show “the same pen” or “the same ink”.', why_different: 'A clear and repeatable difference points to another ink. It does not say when a line was written, by whom, or that something is wrong.',
+    ask_indent: 'Which number, registration plate or amount is in the indentation?', indentHow: 'Copy the line with the digits. Spaces, dashes and dots do not count.', indentHow3: 'The sheet holds indentations of two notes. Copy the line with the digits from the strongest one. Spaces, dashes and dots do not count.',
+    wetWhy: 'This sheet has been wet. ESDA then works poorly, but deep grooves may still show in side light. That is why you use both methods.',
+    ask_note: 'Which note lay on this sheet when it was written?', noteHow: 'Lay a note over the sheet and compare the lines. The same text is not enough: the shape and spacing of every letter must fit.', note: 'Note {n}', lay: 'Overlay {n}', choose: 'Choose {n}', noNote: 'None of these four',
+    noteIs: 'Note {n} fits line by line.', noteNone: 'None of the four fits. There may be another note that you do not have.', noteMeans: 'If a note fits exactly, this sheet was below it, directly or with sheets in between. That does not tell you who wrote it or when.',
+    ask_where: 'Where was this document altered?', whereHow: 'Look at every field under every light. Sometimes nothing was altered.', noneMeans: 'No signs of an alteration were found. That does not prove the document is genuine: an addition in the same ink may not show this way.',
+    ask_kind: 'How was it altered?', k_addition: 'Digit placed in front', k_overwriting: 'Digit changed with extra lines', k_abrasion: 'Scraped off and written again (mechanical erasure)', k_chemical: 'Dissolved and written again (chemical erasure)', k_obliteration: 'Crossed out until unreadable',
+    why_addition: 'The first digit reacts differently to infrared or luminescence than the rest of the amount. It is also cramped on the line.', why_overwriting: 'Part of one digit reacts differently from the rest. Enlarged, you can see that lines were added.', why_abrasion: 'The fibres are rough in side light and the paper is thinner in transmitted light. Remains of the old ink can still be made visible.', why_chemical: 'The paper is not rough or thinner, but there is a stain in UV. Remains of the old ink can still be made visible.', why_obliteration: 'A layer of ink lies over the text.',
+    ask_original: 'What did this field say at first?', originalHow: 'Copy the whole field as it was at first. Spaces, dashes and commas do not count.', unreadable: 'Cannot be made readable',
+    from_addition: 'The added ink disappears later in infrared or glows differently. Take that digit away.', from_overwriting: 'Choose a light in which the two inks differ: it shows which lines were added.', from_abrasion: 'Remains of ink between the fibres glow in IR luminescence.', from_chemical: 'Remains of ink show in IR luminescence and in UV.', from_obliteration: 'The upper ink becomes transparent in infrared before the lower one.', from_opaque: 'The upper ink contains carbon and stays black in infrared. Then “cannot be made readable” is the right answer. In reality you could still try other methods.',
+    controlsTitle: 'Controls', controls: ['Choose a kind of light above the sheet. Infrared and side light come with a slider.', 'Enlarge with the scroll wheel, two fingers or the buttons. Then drag to move.', 'With the keyboard: click or tab to the sheet, enlarge with + and −, move with the arrow keys.', 'A code always gives the same exercise, so you can share one.'],
+    resultsTitle: 'Your results', noResults: 'No answers yet.', ofTotal: '{n} of {total} correct', clear: 'Clear results', n_lines: 'Deviating lines', n_report: 'Conclusion about ink', n_indent: 'Indentation read', n_note: 'Note chosen', n_where: 'Altered field', n_kind: 'Kind of alteration', n_original: 'Original text', n_falseNote: 'Wrong note pointed out', n_falseAlarm: 'Reported an alteration that was not there',
+    limits: ['Everything is drawn by this program and invented: names, amounts, handwriting and inks. It contains no real documents or cases.', 'This is practice material, not training as an examiner. Do not use it for casework.', 'The images are schematic. Real inks often differ less clearly, and real paper has more stains and folds.', 'Our own choices: how much inks differ and how often there is nothing to find.', 'Not checked against a source: how a chemical erasure looks in UV, that carbon ink stays black in infrared, and how writing on the sheet itself looks on an ESDA image.', 'Left out: the order of crossing lines, replaced pages, stamps, printing and handwriting comparison.'],
+    sourcesTitle: 'Sources', sources: [['SWGDOC: indentation examinations', S.indent], ['SWGDOC: writing ink comparison', S.ink], ['SWGDOC: examination of altered documents', S.altered], ['NVVB: Bureau Documenten annex 2023 (Dutch terms)', S.terms], ['A scraped-off digit in a Lincoln document: side and transmitted light', S.lincoln], ['Nonvisible writing with luminescence and UV (1991)', S.erased], ['Reading crossed-out writing with infrared (2004)', S.thick], ['Added lines and remains of ink (2024)', S.added], ['Indentations several sheets deep', S.pages], ['Wikipedia: ESDA and moisture', S.edd]],
+    networkSealed: 'Everything happens on your own device.',
+  },
+};
+}
+</script>
+<script>
+'use strict';
+// The screen. kit.js supplies $, el, t, num, recall, remember and start.
+const { W, H } = Sheet;
+let mode = recall('mode', 'I'), level = recall('level', 1), ex = null, a = null, message = null; // a: the answers so far
+let view = 'white', nm = 640, side = 45, over = null; // over: the note that lies on the sheet
+
+// ---------- exercises ----------
+function open(code) {
+  ({ mode, level } = Exercise.parse(code));
+  remember('mode', mode); remember('level', level);
+  ex = Exercise.build(code);
+  a = { step: 0, lines: new Set(), text: '' };
+  view = 'white'; nm = 640; side = 45; over = null; message = null;
+  look.zoom = 1; look.x = W / 2; look.y = H / 2;
+  render();
+}
+function record(what, right) {
+  const all = recall('results', {}), r = (all[what] ??= [0, 0]);
+  r[0]++; if (right) r[1]++;
+  remember('results', all);
+}
+
+// ---------- the sheet ----------
+const field = $('field'), pen = field.getContext('2d');
+const look = {
+  zoom: 1, x: W / 2, y: H / 2, // the point of the sheet in the middle
+  to(zoom, at = { x: this.x, y: this.y }) { const k = this.zoom / (this.zoom = Sheet.clamp(zoom, 1, 6)); this.x = at.x + (this.x - at.x) * k; this.y = at.y + (this.y - at.y) * k; this.keep(); paint(true); },
+  keep() { const m = W / 2 / this.zoom, n = H / 2 / this.zoom; this.x = Sheet.clamp(this.x, m, W - m); this.y = Sheet.clamp(this.y, n, H - n); },
+};
+// The printed part of the form, in the same black as a laser printer: it stays black in infrared.
+function printed(g, part) {
+  if (!ex.form) return null;
+  g.setTransform(part.s, 0, 0, part.s, -part.x * part.s, -part.y * part.s);
+  g.fillStyle = '#000';
+  const f = ex.form, up = f.columns ? 78 : 105, font = (size, bold = '') => { g.font = `${bold} ${size}px "Franklin Gothic Medium","Arial Narrow",Arial,sans-serif`; };
+  font(40, 'bold'); g.fillText(t('form_' + f.title), 100, up);
+  font(18); g.fillText(t('formNo', { n: ex.code.slice(3) }), 100, up + 30);
+  if (f.columns) { font(20); for (const [x, k] of f.columns) g.fillText(t('form_' + k), x, 146); g.fillRect(60, 155, 880, 1.6); for (const r of f.rows) { g.fillRect(60, r.y, 880, 0.9); g.fillText(String(r.n), 64, r.y - 10); } } else for (const r of f.fields) { font(20); g.fillText(t('form_' + r.f), 100, r.y); g.fillRect(320, r.y + 12, 570, 0.9); }
+  const px = g.getImageData(0, 0, part.w, part.h).data, map = new Uint8Array(part.w * part.h);
+  for (let i = 0; i < map.length; i++) map[i] = px[i * 4 + 3];
+  return map;
+}
+let settle = 0, frame = 0, wantRough = false;
+// While something moves the picture is coarse; it becomes sharp as soon as it stands still.
+function paint(moving = false) {
+  wantRough = moving;
+  if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(wantRough); });
+  clearTimeout(settle);
+  if (moving) settle = setTimeout(() => paint(), 160);
+}
+function draw(rough) {
+  if (!ex || !field.clientWidth) return;
+  const want = field.clientWidth * devicePixelRatio, w = Math.round(Math.min(rough ? 460 : 1500, want)), h = Math.round((w * H) / W), s = (w / W) * look.zoom;
+  const part = { x: look.x - W / 2 / look.zoom, y: look.y - H / 2 / look.zoom, s, w, h };
+  field.width = w; field.height = h;
+  const p = Sheet.draw(ex.sheet, ex.inks, view, part, { nm, angle: (side * Math.PI) / 180, print: printed(pen, part) });
+  pen.setTransform(1, 0, 0, 1, 0, 0);
+  pen.putImageData(new ImageData(p.data, w, h), 0, 0);
+  if (over !== null) {
+    pen.setTransform(s, 0, 0, s, -part.x * s, -part.y * s);
+    pen.strokeStyle = view === 'side' ? 'rgb(255 214 60/.9)' : 'rgb(200 0 130/.75)'; pen.lineWidth = 2; pen.lineJoin = pen.lineCap = 'round';
+    stroke(pen, ex.notes[over]);
+  }
+}
+function stroke(g, lines) { g.beginPath(); for (const l of lines) l.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
+const point = (e) => { const r = field.getBoundingClientRect(), k = W / r.width / look.zoom; return { x: look.x + (e.clientX - r.x - r.width / 2) * k, y: look.y + (e.clientY - r.y - r.height / 2) * k }; };
+const fingers = new Map();
+let held = null, spread = 0;
+field.onpointerdown = (e) => {
+  field.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, e);
+  held = null;
+  if (fingers.size === 2) { const [p, q] = [...fingers.values()]; spread = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); } else if (fingers.size === 1) held = point(e);
+};
+field.onpointermove = (e) => {
+  if (!fingers.has(e.pointerId)) return;
+  fingers.set(e.pointerId, e);
+  if (fingers.size === 2) {
+    const [p, q] = [...fingers.values()], now = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY);
+    look.to((look.zoom * now) / (spread || now), point({ clientX: (p.clientX + q.clientX) / 2, clientY: (p.clientY + q.clientY) / 2 }));
+    spread = now;
+  } else if (held && look.zoom > 1) { const p = point(e); look.x += held.x - p.x; look.y += held.y - p.y; look.keep(); paint(true); }
+  touchable();
+};
+field.onpointerup = field.onpointercancel = (e) => { fingers.delete(e.pointerId); held = null; };
+field.addEventListener('wheel', (e) => { e.preventDefault(); look.to(look.zoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2), point(e)); touchable(); }, { passive: false });
+field.onkeydown = (e) => {
+  const step = 40 / look.zoom, move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+  if (move) { look.x += move[0]; look.y += move[1]; look.keep(); paint(true); } else if (e.key === '+' || e.key === '=') look.to(look.zoom * 1.3); else if (e.key === '-') look.to(look.zoom / 1.3); else return;
+  touchable();
+  e.preventDefault();
+};
+// On a phone one finger scrolls the page, until the sheet is enlarged.
+const touchable = () => { field.style.touchAction = look.zoom > 1 ? 'none' : 'pan-y'; field.classList.toggle('large', look.zoom > 1); };
+const zoomTo = (z) => { look.to(z); touchable(); };
+$('zoomIn').onclick = () => zoomTo(look.zoom * 1.5);
+$('zoomOut').onclick = () => zoomTo(look.zoom / 1.5);
+$('zoomAll').onclick = () => zoomTo(1);
+$('nm').oninput = () => { nm = Number($('nm').value); values(); paint(true); };
+$('side').oninput = () => { side = Number($('side').value); values(); paint(true); };
+const values = () => { $('nmValue').textContent = `${nm} nm`; $('sideValue').textContent = `${side}°`; };
+new ResizeObserver(() => paint()).observe(field);
+
+function renderBench() {
+  $('views').replaceChildren(...ex.views.map((v) => el('button', { type: 'button', className: 'lamp', ariaPressed: String(v === view), onclick: () => { view = v; renderBench(); $('views').querySelector('[aria-pressed=true]').focus(); } }, el('i', { className: 'l_' + v }), t('view_' + v))));
+  $('nmRow').hidden = view !== 'infrared'; $('sideRow').hidden = view !== 'side';
+  $('nm').value = nm; $('side').value = side; values();
+  $('about_view').textContent = t('about_' + view);
+  $('zoomIn').ariaLabel = t('zoomIn'); $('zoomOut').ariaLabel = t('zoomOut');
+  field.ariaLabel = `${t('fieldName')} ${t('view_' + view)}`;
+  touchable();
+  paint();
+}
+
+// ---------- the form ----------
+const box = (n, ...kids) => el('div', { className: 'box' }, el('span', { className: 'no', ariaHidden: 'true' }, n), el('div', {}, ...kids.filter(Boolean)));
+const title = (key) => el('h2', {}, t(key));
+const say = (text, className = '') => el('p', { className }, text);
+const verdict = (ok, right, wrong) => say(ok ? right : wrong, ok ? 'good' : 'bad');
+function choices(prefix, keys, given, right, pick) {
+  const done = given !== undefined;
+  return el('div', { className: 'answers' }, ...keys.map((k) => el('button', { type: 'button', disabled: done, className: !done ? '' : k === right ? 'right' : k === given ? 'wrong' : '', onclick: () => pick(k) }, t(prefix + k))));
+}
+const lineList = (set) => [...set].sort().map((i) => i + 1).join(', ');
+
+function formI() {
+  const out = [], done = a.step > 0;
+  const pick = (i) => { if (a.lines.has(i)) a.lines.delete(i); else a.lines.add(i); renderTask(); };
+  const finish = () => { a.step = 1; a.score = Exercise.scoreLines(ex, a.lines); record('lines', a.score.right); render(); };
+  out.push(box('1', title('ask_lines'), say(t('linesHow'), 'dim'),
+    el('div', { className: 'toggles' }, ...[1, 2, 3, 4, 5].map((i) => el('button', { type: 'button', disabled: done, ariaPressed: String(a.lines.has(i)), className: done && ex.odd.has(i) ? 'right' : done && a.lines.has(i) ? 'wrong' : '', onclick: () => pick(i) }, t('line', { n: i + 1 })))),
+    !done && el('button', { type: 'button', className: 'act', onclick: finish }, a.lines.size ? t('check') : t('noneDiffer')),
+    done && verdict(a.score.right, t('right'), t('notRight')), done && say(ex.odd.size ? t('oddLines', { list: lineList(ex.odd) }) + ' ' + t('how_' + ex.how) : t('how_none'))));
+  if (done) out.push(box('2', title('ask_report'), choices('c_', ['pen', 'alike', 'different', 'later'], a.report, ex.truth, (k) => { a.report = k; a.step = 2; record('report', k === ex.truth); render(); }),
+    a.report && verdict(a.report === ex.truth, t('right'), t('notRight')), a.report && say(t('why_' + ex.truth))));
+  return out;
+}
+function textQuestion(n, name, answer, how, extra) { // a typed answer; `extra` is a button for "cannot be read"
+  const key = 'typed_' + name, done = a[key] !== undefined, id = 'text_' + name;
+  const input = el('input', { type: 'text', id, value: a.text, disabled: done, autocomplete: 'off', spellcheck: false, maxLength: 24, oninput: () => { a.text = input.value; check.disabled = !Exercise.plain(a.text); } });
+  const finish = (text) => { a[key] = text; a.score_ = answer === null ? { right: text === null } : text === null ? { right: false, good: 0, total: Exercise.plain(answer).length } : Exercise.scoreText(answer, text); a.step++; record(name, a.score_.right); render(); };
+  const check = el('button', { className: 'act', disabled: !Exercise.plain(a.text) }, t('check')), score = a.score_;
+  return box(n, el('h2', {}, el('label', { htmlFor: id }, t('ask_' + name))), say(how, 'dim'),
+    el('form', { className: 'typed', onsubmit: (e) => { e.preventDefault(); if (!check.disabled) finish(a.text); } }, input, ...(done ? [] : [check]), ...(!done && extra ? [el('button', { type: 'button', onclick: () => finish(null) }, t(extra))] : [])),
+    done && verdict(score.right, t('right'), answer === null || a[key] === null ? t('notRight') : t('partly', { n: score.good, total: score.total })), done && answer !== null && say(t('itSays', { x: answer })));
+}
+function formP() {
+  const out = [textQuestion('1', 'indent', ex.answer, t(level === 3 ? 'indentHow3' : 'indentHow'))], done = a.note !== undefined;
+  if (a.step > 0) {
+    if (ex.wet) out[0].lastChild.append(say(t('wetWhy')));
+    const pick = (i) => { a.note = i; a.step = 2; record('note', Exercise.scoreNote(ex, i)); if (i >= 0 && ex.truth !== i) record('falseNote', false); render(); };
+    const card = (lines, i) => {
+      const c = el('canvas', { width: 440, height: 230 }), g = c.getContext('2d'), all = lines.flat(), x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0])), y0 = Math.min(...all.map((p) => p[1])), y1 = Math.max(...all.map((p) => p[1])), k = Math.min(400 / (x1 - x0), 190 / (y1 - y0));
+      g.setTransform(k, 0, 0, k, 220 - ((x0 + x1) / 2) * k, 115 - ((y0 + y1) / 2) * k); g.strokeStyle = '#1b2f86'; g.lineWidth = 3.6; g.lineCap = g.lineJoin = 'round'; stroke(g, lines);
+      c.role = 'img'; c.ariaLabel = t('note', { n: 'ABCD'[i] });
+      return el('div', { className: 'note' + (done && ex.truth === i ? ' right' : done && a.note === i ? ' wrong' : '') }, c, el('div', { className: 'row' }, el('button', { type: 'button', ariaPressed: String(over === i), onclick: () => { over = over === i ? null : i; renderTask(); paint(); } }, t('lay', { n: 'ABCD'[i] })), el('button', { type: 'button', disabled: done, onclick: () => pick(i) }, t('choose', { n: 'ABCD'[i] }))));
+    };
+    out.push(box('2', title('ask_note'), say(t('noteHow'), 'dim'), el('div', { className: 'notes' }, ...ex.notes.map(card)), el('button', { type: 'button', disabled: done, className: done && ex.truth === -1 ? 'right' : done && a.note === -1 ? 'wrong' : '', onclick: () => pick(-1) }, t('noNote')),
+      done && verdict(a.note === ex.truth, t('right'), t('notRight')), done && say(ex.truth < 0 ? t('noteNone') : t('noteIs', { n: 'ABCD'[ex.truth] })), done && say(t('noteMeans'), 'dim')));
+  }
+  return out;
+}
+function formW() {
+  const out = [], where = a.where, truth = ex.truth;
+  out.push(box('1', title('ask_where'), say(t('whereHow'), 'dim'), choices('form_', [...Exercise.FIELDS, 'none'], where, truth, (k) => { a.where = k; a.step = 1; record('where', k === truth); if (truth === 'none' && k !== 'none') record('falseAlarm', false); render(); }),
+    where && verdict(where === truth, t('right'), truth === 'none' ? t('notRight') : t('itIs', { x: t('form_' + truth) })), where && truth === 'none' && say(t('noneMeans'))));
+  if (where && truth !== 'none') {
+    out.push(box('2', title('ask_kind'), choices('k_', Exercise.KINDS, a.kind, ex.kind, (k) => { a.kind = k; a.step = 2; record('kind', k === ex.kind); record('k_' + ex.kind, k === ex.kind); render(); }),
+      a.kind && verdict(a.kind === ex.kind, t('right'), t('itIs', { x: t('k_' + ex.kind) })), a.kind && say(t('why_' + ex.kind))));
+    if (a.kind) { const q = textQuestion('3', 'original', ex.readable ? ex.original : null, t('originalHow'), 'unreadable'); if (a.typed_original !== undefined) q.lastChild.append(say(t(ex.readable ? 'from_' + ex.kind : 'from_opaque'))); out.push(q); }
+  }
+  return out;
+}
+
+function renderResults() {
+  const all = recall('results', {}), rows = ['lines', 'report', 'indent', 'note', 'where', 'kind', 'original', ...Exercise.KINDS.map((k) => 'k_' + k)].filter((k) => all[k]), bad = ['falseNote', 'falseAlarm'].filter((k) => all[k]);
+  const tr = (k, text) => el('tr', {}, el('th', { scope: 'row' }, t(k.startsWith('k_') ? k : 'n_' + k)), el('td', {}, text));
+  $('results').replaceChildren(...(rows.length ? rows.map((k) => tr(k, t('ofTotal', { n: all[k][1], total: all[k][0] }))) : [el('tr', {}, el('td', {}, t('noResults')))]), ...bad.map((k) => tr(k, num(all[k][0]))));
+  $('clear').hidden = !rows.length;
+  // The k_ rows are the parts of 'kind': sending both would count an answer twice.
+  showProgress($('results'), rows.filter((k) => !k.startsWith('k_')).map((k) => [...bothNames('n_' + k), all[k][1], all[k][0]]));
+}
+function renderTask() {
+  // The form is built again after every answer: keep the keyboard where it was.
+  const all = () => [...$('task').querySelectorAll('button, input')], at = all().indexOf(document.activeElement);
+  $('task').replaceChildren(...{ I: formI, P: formP, W: formW }[mode]());
+  if (at >= 0) (all().slice(at).find((b) => !b.disabled) ?? $('next')).focus();
+}
+function render() {
+  document.querySelectorAll('#modes button').forEach((b) => b.setAttribute('aria-current', b.dataset.mode === mode));
+  document.querySelectorAll('#levels input').forEach((i) => { i.checked = Number(i.value) === level; });
+  for (const [id, key] of [['how', 'controls'], ['sources', 'sources']]) $(id).replaceChildren(...TEXT[lang][key].map((x) => el('li', {}, ...(Array.isArray(x) ? [el('a', { href: x[1], target: '_blank', rel: 'noreferrer' }, x[0])] : [x]))));
+  $('status').textContent = message ? t(message) : '';
+  if (!ex) return;
+  $('code').value = ex.code;
+  renderBench();
+  renderTask();
+  renderResults();
+}
+document.querySelectorAll('#modes button').forEach((b) => { b.onclick = () => { if (b.dataset.mode !== mode) open(Exercise.newCode(b.dataset.mode, level)); }; });
+document.querySelectorAll('#levels input').forEach((i) => { i.onchange = () => open(Exercise.newCode(mode, Number(i.value))); });
+$('codeForm').onsubmit = (e) => {
+  e.preventDefault();
+  const c = Exercise.parse($('code').value);
+  if (c) open(c.code); else { message = 'badCode'; $('status').textContent = t(message); }
+};
+$('next').onclick = () => { open(Exercise.newCode(mode, level)); $('sheet').scrollTop = 0; if (innerWidth < 900) scrollTo(0, 0); };
+start();
+$('clear').onclick = () => { remember('results', {}); renderResults(); };
+open(Exercise.newCode(mode, level));
+</script>
+</body>
+</html>
